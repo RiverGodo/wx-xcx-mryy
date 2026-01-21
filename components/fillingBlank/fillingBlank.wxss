@@ -1,0 +1,32 @@
+/* components/fillingBlank/fillingBlank.wxss */
+.problem {
+  opacity: 0.8;
+  font-size: 30rpx;
+  color: #030303;
+  letter-spacing: 0;
+  line-height: 50rpx;
+  padding: 30rpx;
+}
+
+.input_container {
+  width: 90%;
+  margin: 20rpx auto;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: row;
+  border-bottom: 1rpx solid #d9d9d9;
+  padding-bottom: 20rpx;
+  font-size: 32rpx;
+  color: #030303;
+  letter-spacing: 0;
+}
+
+.input {
+  width: 100%;
+  margin-left: 20rpx;
+  margin-right: 20rpx;
+  font-size: 32rpx;
+  color: #030303;
+  letter-spacing: 0;
+}

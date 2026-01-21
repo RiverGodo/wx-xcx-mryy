@@ -1,0 +1,27 @@
+<view class="BookValueAddedList">
+  <view class="bookCover">
+    <view class="validate">已验证</view>
+    <image class="coverImg" mode="aspectFill" src="{{bookParams.img_url}}" />
+  </view>
+  
+  <view class="book-info">
+    <view class="book-name">{{bookParams.title}}</view>
+    <view class="tag">
+      <text class="item year" style="color:#F5A623;background:rgba(245,166,35,0.20)">{{bookParams.version_years}}年</text>
+      <text class="item grade" style="color:#5C9CE6;background:rgba(71,130,189,0.2)">{{bookParams.grade_id === 10 ? '初中' : '高中'}}</text>
+      <text class="item subject" style="color:#F87989;background:rgba(248,121,137,0.20)">{{'英语'}}</text>
+    </view>
+  </view>
+  <view class="book-content-title">
+    <view style="padding-left: 16px">
+      <text style="border-left: 4px solid #00A874;padding-left:11px;">我的增值</text>
+    </view>
+    <view></view>
+  </view>
+  <view class="valueAddedItem" wx:key="idx" wx:for-index="{{idx}}" wx:for-items="{{bookValueAddList}}" data-param="{{item}}"  bindtap='tapItem'>
+    <view class="book-item-detail">{{item.name}}</view>
+    <view class="go-next">
+      <image mode="aspectFit" src="https://sfile.tl100.com/tl-book/wxa/images/next.png" style="width:17px;height: 16px;position:relative;top:2px;" role="img"></image>
+    </view>
+  </view>
+</view>

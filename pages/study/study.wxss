@@ -1,0 +1,33 @@
+ /* no_study */
+ .no_study {
+}
+.no_study .no_study_img {
+  width: 360rpx;
+  height: 260rpx;
+  display: block;
+  margin: 0 auto;
+  margin-top: 308rpx;
+}
+.no_study .no_study_title {
+  width: 520rpx;
+  font-family: PingFangSC-Regular;
+  font-size: 30rpx;
+  color: #8c9095;
+  text-align: center;
+  margin: 0 auto;
+  margin-top: 28rpx;
+}
+.no_study .no_study_btn {
+  width: 326rpx;
+  height: 80rpx;
+  font-family: PingFangSC-Medium;
+  font-size: 30rpx;
+  color: #ffffff;
+  margin: 0 auto;
+  margin-top: 80rpx;
+  letter-spacing: 1rpx;
+  text-align: center;
+  line-height: 80rpx;
+  background: #f5a623;
+  border-radius: 8rpx;
+}

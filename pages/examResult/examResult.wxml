@@ -1,0 +1,54 @@
+<!--pages/examResult/examResult.wxml-->
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+<wxs src="../../common/numConverter.wxs" module="NC" />
+
+<view class="exam_result_wrap">
+  <!-- 产品需求，隐藏此部分相关 -->
+  <!-- <view class="exam_result_score_content" wx:if="{{status===0}}">
+    <view class="exam_result_score" wx:if="{{exercise_type == 1}}">
+      <text class="exam_result_text">得</text>
+      <text class="exam_result_score_text">{{my_total_score}}</text>
+      <text class="exam_result_text">分</text>
+    </view>
+    <view class="exam_result_score" wx:if="{{exercise_type != 1}}">
+      <text class="exam_result_text">正确率</text>
+      <text class="exam_result_score_text">{{NC.fixed(right_percent * 100)}}</text>
+      <text class="exam_result_text">%</text>
+    </view>
+    <view class="exam_result_info_content">
+      <text class="exam_result_info_text">用时{{DTC.secondformat(total_second)}} | 难度{{level}}</text>
+    </view>
+  </view> -->
+  <view class="exam_result_header">答题卡</view>
+  <view class="exam_result_body">
+
+    <view class="category_item" wx:key="category_id" wx:for="{{categorys}}" wx:for-item="category">
+      <view class="category_name">{{category.category_title}}</view>
+      <view class="question_container">
+        <block wx:key="question_id" wx:for="{{category.questions}}" wx:for-item="question" wx:for-index="idx">
+          <view wx:if="{{question.answer_state == 4 && idx==0}}" class="subjective_tip" style="{{(idx+1)%5 == 0?'margin-right:0rpx;':'margin-right: 72.5rpx;'}}">
+            <!-- <view class='question_item_index  question_item_index_subjective'>{{question.num}}</view> -->
+            该题为主观题，系统无法判断对错，请点击下方查看解析按钮，查看详情。
+          </view>
+          <view wx:if="{{question.answer_state == 1}}" class="question_item question_item_right" style="{{(idx+1)%5 == 0?'margin-right:0rpx;':'margin-right: 72.5rpx;'}}">
+            <view class='question_item_index question_item_index_right'>{{question.num}}</view>
+          </view>
+          <view wx:if="{{question.answer_state == 2}}" class="question_item question_item_fail" style="{{(idx+1)%5 == 0?'margin-right:0rpx;':'margin-right: 72.5rpx;'}}">
+            <view class='question_item_index question_item_index_fail'>{{question.num}}</view>
+          </view>
+          <view wx:if="{{question.answer_state == 3}}" class="question_item" style="{{(idx+1)%5 == 0?'margin-right:0rpx;':'margin-right: 72.5rpx;'}}">
+            <view class='question_item_index'>{{question.num}}</view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="exam_result_footer" wx:if="{{exercise_type==3}}">
+  <button class="exam_result_footer_btn_small" bindtap='analysisTap'>查看解析</button>
+  <button class="exam_result_footer_btn_small" bindtap='resultTap'>测试报告</button>
+</view>
+<view class="exam_result_footer" wx:else>
+  <button class="exam_result_footer_btn" bindtap='analysisTap'>查看解析</button>
+</view>

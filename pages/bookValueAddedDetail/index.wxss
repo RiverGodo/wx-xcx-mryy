@@ -1,0 +1,93 @@
+/* pages/bookValueAddedDetail/index.wxss */
+.BookValueAddedList .bookCover {
+  position: relative;
+  height: 414rpx;
+  width: 100%;
+  background: #f6f6f8;
+  text-align: center;
+  overflow: hidden;
+}
+
+.BookValueAddedList .bookCover .validate {
+  position: absolute;
+  right: -60rpx;
+  top: 30rpx;
+  z-index: 1;
+  width: 200rpx;
+  font-size: 24rpx;
+  transform: rotate(45deg);
+  background: #00a874;
+  color: #fff;
+  text-align: center;
+}
+
+.BookValueAddedList .bookCover .coverImg {
+  width: 287rpx;
+}
+
+.book-info {
+  padding: 30rpx 0 20rpx;
+  margin: 0 30rpx;
+  /* border-bottom: 1rpx solid #eee; */
+}
+
+.BookValueAddedList .book-info .book-name {
+  margin-top: 20rpx;
+  font-size: 32rpx;
+  color: #030303;
+  letter-spacing: 1rpx;
+  line-height: 56rpx;
+}
+
+.BookValueAddedList .book-info .tag .item {
+  display: inline-block;
+  border-radius: 2rpx;
+  text-align: center;
+  font-size: 20rpx;
+  padding: 2rpx 8rpx 2rpx 8rpx;
+  vertical-align: bottom;
+  color: #fff;
+}
+.BookValueAddedList .book-info .tag .item:nth-child(n+2){
+  margin-left: 15rpx;
+}
+
+.BookValueAddedList .book-content-title {
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  font-size: 28rpx;
+  letter-spacing: 0;
+  border-bottom: 1rpx solid #eee;
+  border-top: 1rpx solid #eee;
+  height: 90rpx;
+  line-height: 90rpx;
+}
+
+.BookValueAddedList .valueAddedItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 130rpx;
+  border-bottom: 1rpx solid #eee;
+  margin-left: 30rpx;
+  padding-top: 15rpx;
+  padding-bottom: 15rpx;
+
+}
+
+.BookValueAddedList .valueAddedItem .book-item-detail {
+  flex: 0 0 88%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 28rpx;
+  color: #030303;
+
+
+}
+
+.BookValueAddedList .valueAddedItem .go-next {
+  padding-right: 30rpx;
+
+}

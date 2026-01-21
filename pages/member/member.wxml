@@ -1,0 +1,66 @@
+<!-- pages/member/member.wxml -->
+<view class="memberWrapper">
+  <view class="memberCard">
+    <view class="head">
+      <image class="headpng" src="{{userInfo.avatar_url}}" />
+      <image class="vippng" src="https://sfile.tl100.com/daily-english/banner_img/aa8433c0215c11ea87e7f94897775c99.png" />
+    </view>
+    <view class="des">
+      <view class="top">
+        <view class="name">{{userInfo.nickname}}</view>
+        <view class="memberTag">图书会员</view>
+      </view>
+      <view class="bottom">
+        <view class="date">{{memberInfo.end_time}} 会员到期</view>
+      </view>
+    </view>
+    <text class="num">No.120912</text>
+  </view>
+  <view class="couponWrapper">
+    <view class="title">
+      <view class="line"></view>
+      <view class="txt">会员专享</view>
+      <view class="line"></view>
+    </view>
+    <scroll-view class="couponScroll" scroll-y="{{true}}">
+      <view style="width:100%;height:1rpx"></view>
+      <view class="couponItem" wx:for="{{couponList}}" wx:for-item="item" wx:key="index">
+        <image class="couponTipPng" src="https://sfile.tl100.com/daily-english/banner_img/4f341f00216911ea87e7f94897775c99.png" />
+        <view class="couponDes">
+          <view class="price">
+            <text class="p">{{item.value}}</text>
+          </view>
+          <view class="couponTitle">
+            <view class="line" style="margin-right:30rpx"></view>
+            <view class="txt">会员优惠券</view>
+            <view class="line" style="margin-left:30rpx"></view>
+          </view>
+        </view>
+        <view class="btnWrapper">
+          <view class="btn" data-id="{{item.id}}" data-index="{{index}}" data-type="{{item.type}}" wx:if="{{item.state === 0}}" bind:tap="handleGetCoupon">立即领取</view>
+          <view class="getOready" wx:if="{{item.state === 1}}">
+            <image class="img" src="https://sfile.tl100.com/daily-english/banner_img/fb2d3680218611ea97011dfcc39e53ed.png" />
+          </view>
+        </view>
+      </view>
+      <view class="couponTipBoard">
+        <image class="couponTipPng" src="https://sfile.tl100.com/daily-english/banner_img/b7c280e0217111ea97011dfcc39e53ed.png" />
+        图书会员专享服务，每月可领取10张5元优惠券，优惠券以串码形式发放，在有赞商城-图书教育官方直营店内，输入串码，即可兑换优惠券，消费时，立即抵扣。
+      </view>
+      <view style="width:100%;height:68rpx"></view>
+    </scroll-view>
+  </view>
+</view>
+<view class="couponModal" wx:if="{{!showModal}}">
+  <view class="board">
+    <view class="png">
+      <image class="okpng" src="https://sfile.tl100.com/daily-english/banner_img/65bf1a40217311ea87e7f94897775c99.png" />
+    </view>
+    <text class="title">领取成功</text>
+    <text class="des">优惠券领取成功，请进入“我的>我的优惠券”查看。</text>
+    <view class="btnWrapper">
+      <view class="btn cancel" bind:tap="handleClose">取消</view>
+      <view class="btn ok" bind:tap="handleGoto">查看优惠券</view>
+    </view>
+  </view>
+</view>

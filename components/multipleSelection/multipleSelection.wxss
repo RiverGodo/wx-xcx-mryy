@@ -1,0 +1,72 @@
+/* components/singleSelection/singleSelection.wxss */
+.ql-editor .image{
+  width: 100%;
+}
+
+.problem {
+  opacity: 0.8;
+  font-size: 30rpx;
+  color: #030303;
+  letter-spacing: 0;
+  line-height: 50rpx;
+  padding: 30rpx;
+}
+
+.option_container {
+  padding-left: 30rpx;
+  padding-right: 30rpx;
+}
+
+.option {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: row;
+  font-size: 30rpx;
+  color: #030303;
+  letter-spacing: 0;
+  margin-bottom: 40rpx;
+}
+
+.option:active {
+  opacity: 0.5;
+}
+
+.option_unselected {
+  margin-right: 30rpx;
+  border: 4rpx solid #f5a623;
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 36rpx;
+  color: #f5a623;
+  letter-spacing: 0;
+}
+
+.option_selected {
+  margin-right: 30rpx;
+  border: 4rpx solid #f5a623;
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 36rpx;
+  color: #fff;
+  letter-spacing: 0;
+  background: #f5a623;
+}
+
+.option_content{
+  flex: 1;
+  /* word-break: break-all; */
+}
+
+.option_img{
+  width: 200rpx;
+  height: 200rpx;
+}

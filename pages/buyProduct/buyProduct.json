@@ -1,0 +1,13 @@
+{
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "文章购买",
+    "backgroundColor": "#f5f5f5",
+    "enablePullDownRefresh": true,
+    "backgroundTextStyle": "dark",
+    "disableScroll": false,
+    "onReachBottomDistance": 50,
+    "usingComponents": {
+      "column-item": "../../components/columnItem/columnItem"
+    }
+}

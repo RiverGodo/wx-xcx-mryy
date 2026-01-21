@@ -1,0 +1,36 @@
+<!--components/examMultipleQuestion/examMultipleQuestion.wxml-->
+<view class='multiple-question-wrap'>
+	<scroll-view class="article_scroll" scroll-y="{{true}}" style='height:{{articleScrollHeight}}px'>
+		<view class="tag_title" wx:if="{{question.tag_title}}">
+			<text>{{question.tag_title}}</text>
+		</view>
+		<audio-simple wx:if="{{isShowResource && hasResource}}" title="{{exerciseName}}" src="{{question.question_resource_url}}" />
+		 <view style='margin:30rpx 20rpx;'>
+			<rich-text class="article_text ql-editor" wx:if="{{hasContent}}" nodes="{{newTitle}}"></rich-text>
+		</view>
+	</scroll-view>
+
+	<swiper style="flex:1;" bindchange="currentQuestionChange" data-group="{{question}}">
+		<block
+		 wx:key="sub_question_idx"
+		 wx:for="{{question.sub_questions}}"
+		 wx:for-item="sub_question"
+		 wx:for-index="sub_question_idx"
+		>
+			<swiper-item
+			 bindtouchstart="questionTouchStart"
+			 bindtouchmove="questionTouchMove"
+			 bindtouchend="questionTouchEnd"
+			 data-current-index="{{sub_question_idx}}"
+			>
+				<exam-simple-question
+				 style="height:100%"
+				 question="{{sub_question}}"
+				 bindsingleSelectEvent="singleSelect"
+				 bindmulSelectEvent="mulSelect"
+				 bindinputEvent="inputAnswer"
+				/>
+			</swiper-item>
+		</block>
+	</swiper>
+</view>

@@ -1,0 +1,187 @@
+/* pages/newindex/newindex.wxss */
+
+/**index.wxss**/
+
+.page-home-wrap {
+  background: #f5f5f5;
+  padding-bottom: 50rpx;
+}
+
+/**banner**/
+
+.page-home-wrap .banner {
+  height: 300rpx;
+}
+
+.page-home-wrap  swiper {
+  width: 100%;
+  height: 204rpx;
+}
+
+.page-home-wrap .banner image {
+  width: 750rpx;
+  height: 300rpx;
+}
+
+/**column**/
+
+.page-home-wrap .column {
+  /* margin-left: 30rpx;
+  margin-right: 30rpx;
+  margin-top: 30rpx; */
+  padding-bottom: 10rpx;
+  background: #fff;
+  /* box-shadow: 0 0 4px 2px rgba(235, 235, 235, 0.50);
+  border-radius: 10rpx; */
+}
+
+.page-home-wrap .column .column-header {
+  padding-top: 40rpx;
+  padding-bottom: 20rpx;
+  padding-left: 20rpx;
+  padding-right: 20rpx;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.page-home-wrap .column .column-header text{
+  color: #030303;
+  font-size: 32rpx;
+  letter-spacing: 0;
+  opacity: 0.8;
+}
+
+.page-home-top-block{
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding-top: 20rpx;
+  padding-bottom: 20rpx;
+}
+.page-home-top-block .blocks{
+    width: 482rpx;
+    height: 200rpx;
+    /* border: 1px solid #030303; */
+    border-radius: 10rpx;
+    /* margin-left: 20rpx;
+    margin-right: 20rpx; */
+}
+
+.page-home-top-block .blocks .title{
+  display: block;
+  /* text-align: center; */
+  padding-top: 30rpx;
+  margin-left: 40rpx;
+  /* margin-bottom: 20rpx; */
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-family: PingFangSC-Regular;
+}
+.blocks-center{
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+.blocks-center text{
+  display: block;
+  text-align: center;
+}
+.blocks-center .title-top{
+  /* font-size: 28rpx; */
+  /* margin-bottom: 16rpx; */
+  font-family: PingFangSC-Medium;
+  font-size: 18rpx;
+  color: #FFFFFF;
+  letter-spacing: 0.6rpx;
+  text-align: center;
+  width: 114rpx;
+  height: 26rpx;
+  opacity: 0.15;
+  background: #825900;
+  border-radius: 13rpx;
+  border-radius: 13rpx;
+
+}
+
+.blocks-center .title-end{
+  font-family: PingFangSC-Regular;
+  font-size: 24rpx;
+  color: #FFFFFF;
+  letter-spacing: 0.8rpx;
+  text-align: center;
+}
+
+.page-home-top-block .block-left{
+  background: url(https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/indextop1.png) no-repeat;
+  background-size: 100%;
+}
+
+.page-home-top-block .block-right{
+  background: url(https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/indextop2.png) no-repeat;
+  background-size: 100%;
+}
+
+.page-home-end-block{
+  
+  background: #fff;
+  /* border: 1px solid #030303; */
+  padding-top: 30rpx;
+}
+.page-home-end-block image{
+  width: 692rpx;
+  height: 182rpx;
+  display: block;
+  margin: 0 auto;
+}
+
+.page-home-end-block text{
+  text-align: center;
+  line-height: 64rpx;
+  display: block;
+  font-size: 28rpx;
+}
+
+.page-home-wrap .red{
+  color: #f7651a;
+}
+
+.page-home-wrap .number{
+  font-family: DINAlternate-Bold;
+  font-size: 60rpx;
+  color: #FFFFFF;
+  letter-spacing: 0;
+}
+.page-home-wrap .center{
+  display: flex;
+  align-items: center;
+  margin: 0 auto;
+  /* justify-content: center; */
+}
+.block-right-end text{
+  font-size: 40rpx;
+}
+.index_produ{
+  width: 690rpx;
+}
+.block-left-cycle .center text{
+  font-family: DINAlternate-Bold;
+  font-size: 60rpx;
+  color: #FFFFFF;
+  letter-spacing: 0;
+}
+
+.block-left-cycle .center{
+  margin-left: 40rpx;
+}
+
+.second-swiper .fack-swiper{
+  width: 240rpx;
+  height: 200rpx;
+  border: 1px solid #030303;
+  border-radius: 10rpx;
+}
+
+.second-swiper {
+  display: flex;
+  align-items: center;
+}

@@ -1,0 +1,14 @@
+<view class="page-bindphone-wrap">
+
+  <view class="input-form">
+    <view class="label">手机号:</view>
+    <input class="input" value="{{phone}}" bindinput="handleInputPhone" placeholder="请输入手机号" auto-focus/>
+  </view>
+
+  <view class="input-form">
+    <view class="label">验证码:</view>
+    <input class="input" bindinput="handleInputSmsCode" placeholder="请输入验证码" auto-focus/>
+    <button type="default" size="mini" loading="{{isLoadingSend}}" disabled="{{isLoadingSend}}" bindtap="handleSendMessage">发送验证码</button>
+  </view>
+  <button class="btn" loading="{{isLoading}}" disabled="{{isLoading}}" bindtap="handleSubmit">保存</button>
+</view>

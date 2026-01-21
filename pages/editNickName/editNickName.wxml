@@ -1,0 +1,7 @@
+<view class="page-editname-wrap">
+    <view class="input-form">
+      <view style="width: 80rpx;" class="label">昵称:</view> 
+      <input class="input" value="{{nickname}}" bindinput="handleGetInputValue" placeholder="请输入昵称" auto-focus/>
+    </view>
+    <button class='btn' loading="{{isLoading}}" disabled="{{isLoading}}" bindtap="handleSubmit">保存</button>
+</view>

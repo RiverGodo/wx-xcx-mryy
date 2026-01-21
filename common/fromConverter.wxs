@@ -1,0 +1,25 @@
+var fromIdToString = function (id) {
+  var result = '';
+  switch (id) {
+    case "1":
+      result = '原创';
+      break;
+    case "2":
+      result = '整理';
+      break;
+    case "3":
+      result = '转载';
+      break;
+    case "4":
+      result = '其他';
+      break;
+    default:
+      result = '未知';
+      break;
+  }
+  return result;
+}
+
+module.exports = {
+  fromId_to_string: fromIdToString
+};

@@ -1,0 +1,185 @@
+<!-- pages/presentation/presentation.wxml -->
+<view>
+    <view style=" background-image: url(https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/presenback.png);" class='pre_top'>
+        <text class="pre_top_title">测评报告</text>
+        <view style=" background-image: url(https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/topcenter.png);" class="pre_top_center">
+            <view class="pre_top_center_title">测评得分</view>
+            <view class='pre_top_left'>
+                <view class='pre_top_left_end'><text class="number1">{{integer}}</text><text class="number2" wx:if="{{decimal != 0 && decimal != null }}">.{{decimal}}</text><text class="fraction">分</text></view>
+            </view>
+            <view class='pre_top_right'>
+                <text>时间：{{time}}</text>
+                <text style="margin:0">正确率：{{percent}}%</text>
+            </view>
+        </view>
+    </view>
+    <view style=" background-image: url(https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/precenback.png);" class='pre_chart'>
+        <view class='pre_chart_title'>
+            <text class="level_title">您的能力等级：</text>
+            <text class="level">L{{predata_info.level}}</text>
+        </view>
+        <view class='pre_chart_main'>
+            <view class="{{predata_info.level > 0 ? 'pre_chart_main_single':'pre_chart_main_single2'}}">
+                <view style="height:50rpx" class="block"></view>
+                <text>L1</text>
+            </view>
+            <view class="{{predata_info.level > 1 ? 'pre_chart_main_single':'pre_chart_main_single2'}}">
+                <view style="height:72rpx" class="block"></view>
+                <text>L2</text>
+            </view>
+            <view class="{{predata_info.level > 2 ? 'pre_chart_main_single':'pre_chart_main_single2'}}">
+                <view style="height:108rpx" class="block"></view>
+                <text>L3</text>
+            </view>
+            <view class="{{predata_info.level > 3 ? 'pre_chart_main_single':'pre_chart_main_single2'}}">
+                <view style="height:132rpx" class="block"></view>
+                <text>L4</text>
+            </view>
+            <view class="{{predata_info.level > 4 ? 'pre_chart_main_single':'pre_chart_main_single2'}}">
+                <view style="height:162rpx" class="block"></view>
+                <text>L5</text>
+            </view>
+            <view class="{{predata_info.level > 5 ? 'pre_chart_main_single':'pre_chart_main_single2'}}">
+                <view style="height:194rpx" class="block"></view>
+                <text>L6</text>
+            </view>
+            <view class="{{predata_info.level > 6 ? 'pre_chart_main_single':'pre_chart_main_single2'}}">
+                <view style="height:226rpx" class="block"></view>
+                <text>L7</text>
+            </view>
+            <view class="{{predata_info.level > 7 ? 'pre_chart_main_single':'pre_chart_main_single2'}}">
+                <view style="height:256rpx" class="block"></view>
+                <text>L8</text>
+            </view>
+            <view class="{{predata_info.level > 8 ? 'pre_chart_main_single':'pre_chart_main_single2'}}">
+                <view style="height:304rpx" class="block"></view>
+                <text>L9</text>
+            </view>
+            <view class="{{predata_info.level > 9 ? 'pre_chart_main_single':'pre_chart_main_single2'}}">
+                <view style="height:348rpx" class="block"></view>
+                <text>L10</text>
+            </view>
+            <view class="{{predata_info.level > 10 ? 'pre_chart_main_single':'pre_chart_main_single2'}}">
+                <view style="height:386rpx" class="block"></view>
+                <text>L11</text>
+            </view>
+            <view class="{{predata_info.level > 11 ? 'pre_chart_main_single':'pre_chart_main_single2'}}">
+                <view style="height:422rpx" class="block"></view>
+                <text>L12</text>
+            </view>
+        </view>
+    </view>
+    <view class='pre_desc'>
+        <view wx:if="{{predata_info.level < 5}}" class='pre_desc_single'>
+            <text>
+                您的英语能力水平处于L{{predata_info.level}}级别，处于高考英语能力较低阶段水平，建议注重基础知识学习，提高词汇量，掌握基本语法句型，夯实基础，更进一步。
+            </text>
+        </view>
+        <view wx:elif="{{4< predata_info.level  && predata_info.level <9}}" class="pre_desc_single">
+            <text>
+                您的英语能力水平处于L{{predata_info.level}}级别，处于高考英语能力中等阶段水平，建议在基础知识上，进行稍有一定难度的知识学习，进阶学习，层层递增。
+            </text>
+        </view>
+        <view wx:else class="pre_desc_single">
+            <text>您的英语能力水平处于L{{predata_info.level}}级别，处于高考英语能力较高阶段水平，建议可挑战一些有难度的内容，不断挑战，不断超越。</text>
+        </view>
+        <!-- <view wx:else class="pre_desc_single">
+            <text>
+                您的英语能力水平处于L{{predata_info.level}}级别，处于高考英语能力极高阶段水平，稳扎稳打应该已经不是你的目标，朝着更有挑战，更加有难度的学习内容前进，期待你冲刺时的表现。
+            </text>
+        </view> -->
+    </view>
+    <view class='pre_chart'>
+        <view style="width:175rpx" class='pre_chart_title'>题型准确率</view>
+        <view class='pre_chart_main2'>
+            <view class="cycle"></view>
+            <view class="charts">
+                <view class="charts_center">
+                    <view class="single">
+                        <text>{{predata_info.question_percent.read_percent * 100}}</text>
+                        <view style="height:{{predata_info.question_percent.read_percent * 470}}rpx" class="block"></view>
+                    </view>
+                    <view class="single">
+                        <text>{{predata_info.question_percent.cloze_percent * 100}}</text>
+                        <view style="height:{{predata_info.question_percent.cloze_percent * 470}}rpx" class="block"></view>
+                    </view>
+                    <view class="single">
+                        <text>{{predata_info.question_percent.grammar_percent * 100}}</text>
+                        <view style="height:{{predata_info.question_percent.grammar_percent * 470}}rpx" class="block"></view>
+                    </view>
+                    <view class="single">
+                        <text>{{predata_info.question_percent.seven_five_percent * 100}}</text>
+                        <view style="height:{{predata_info.question_percent.seven_five_percent * 470}}rpx" class="block"></view>
+                    </view>
+                </view>
+            </view>
+            <view class="charts_desc">
+                <text>阅读理解</text>
+                <text>完形填空</text>
+                <text>语法填空</text>
+                <text>七选五</text>
+            </view>
+        </view>
+    </view>
+    <view class='pre_desc2'>
+        <view class="pre_desc_single">
+            <view class="pre_desc_single_title">
+                <image src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/pre1.png"></image>
+                <text>阅读理解</text>
+            </view>
+            <text wx:if="{{predata_info.question_percent.read_percent * 100 < 25}}" class="pre_desc_single_desc">您该题型掌握较差，建议着重基础知识的学习，打好根基是提升的前提。</text>
+            <text wx:elif="{{ 24 < predata_info.question_percent.read_percent * 100 && predata_info.question_percent.read_percent * 100 < 60}}" class="pre_desc_single_desc">您该题型掌握处于中等水平，建议注重基础知识的巩固，在此基础对稍有难度的题型进行学习，阶梯提升。</text>
+            <text wx:elif="{{ 59 < predata_info.question_percent.read_percent * 100 && predata_info.question_percent.read_percent * 100 < 90}}" class="pre_desc_single_desc">您该题型掌握较好，稍有难度的基础上，可向难度较大的题目进行学习，让自己拿到更多高难度试题的分数。</text>
+            <text wx:else class="pre_desc_single_desc">您该题型掌握非常好，在基本知识满足不了你的学习需求的情况下，可在学习过程中多角度多方位进行延展学习。明日之星，指日可待！</text>
+        </view>
+        <view class="pre_desc_single">
+            <view class="pre_desc_single_title">
+                <image src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/pre2.png"></image>
+                <text>完形填空</text>
+            </view>
+            <text wx:if="{{predata_info.question_percent.cloze_percent * 100 < 25}}" class="pre_desc_single_desc">您该题型掌握较差，建议着重基础知识的学习，打好根基是提升的前提。</text>
+            <text wx:elif="{{ 24 < predata_info.question_percent.cloze_percent * 100 && predata_info.question_percent.cloze_percent * 100 < 60}}" class="pre_desc_single_desc">您该题型掌握处于中等水平，建议注重基础知识的巩固，在此基础对稍有难度的题型进行学习，阶梯提升。</text>
+            <text wx:elif="{{ 59 < predata_info.question_percent.cloze_percent * 100 && predata_info.question_percent.cloze_percent * 100 < 90}}" class="pre_desc_single_desc">您该题型掌握较好，稍有难度的基础上，可向难度较大的题目进行学习，让自己拿到更多高难度试题的分数。</text>
+            <text wx:else class="pre_desc_single_desc">您该题型掌握非常好，在基本知识满足不了你的学习需求的情况下，可在学习过程中多角度多方位进行延展学习。明日之星，指日可待！</text>
+        </view>
+        <view class="pre_desc_single">
+            <view class="pre_desc_single_title">
+                <image src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/pre3.png"></image>
+                <text>语法填空</text>
+            </view>
+            <text wx:if="{{predata_info.question_percent.grammar_percent * 100 < 25}}" class="pre_desc_single_desc">您该题型掌握较差，建议着重基础知识的学习，打好根基是提升的前提。</text>
+            <text wx:elif="{{ 24 < predata_info.question_percent.grammar_percent * 100 && predata_info.question_percent.grammar_percent * 100 < 60}}" class="pre_desc_single_desc">您该题型掌握处于中等水平，建议注重基础知识的巩固，在此基础对稍有难度的题型进行学习，阶梯提升。</text>
+            <text wx:elif="{{ 59 < predata_info.question_percent.grammar_percent * 100 && predata_info.question_percent.grammar_percent * 100 < 90}}" class="pre_desc_single_desc">您该题型掌握较好，稍有难度的基础上，可向难度较大的题目进行学习，让自己拿到更多高难度试题的分数。</text>
+            <text wx:else  class="pre_desc_single_desc">您该题型掌握非常好，在基本知识满足不了你的学习需求的情况下，可在学习过程中多角度多方位进行延展学习。明日之星，指日可待！</text>
+        </view>
+        <view style="border:none" class="pre_desc_single">
+            <view class="pre_desc_single_title">
+                <image src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/pre4.png"></image>
+                <text>七选五</text>
+            </view>
+            <text wx:if="{{predata_info.question_percent.seven_five_percent * 100 < 25}}" class="pre_desc_single_desc">您该题型掌握较差，建议着重基础知识的学习，打好根基是提升的前提。</text>
+            <text wx:elif="{{ 24 < predata_info.question_percent.seven_five_percent * 100 && predata_info.question_percent.seven_five_percent * 100 < 60}}" class="pre_desc_single_desc">您该题型掌握处于中等水平，建议注重基础知识的巩固，在此基础对稍有难度的题型进行学习，阶梯提升。</text>
+            <text wx:elif="{{ 59 < predata_info.question_percent.seven_five_percent * 100 && predata_info.question_percent.seven_five_percent * 100 < 90}}" class="pre_desc_single_desc">您该题型掌握较好，稍有难度的基础上，可向难度较大的题目进行学习，让自己拿到更多高难度试题的分数。</text>
+            <text wx:else  class="pre_desc_single_desc">您该题型掌握非常好，在基本知识满足不了你的学习需求的情况下，可在学习过程中多角度多方位进行延展学习。明日之星，指日可待！</text>
+        </view>
+    </view>
+    <view class="pre_share">
+        <text class="pre_share_title">推荐学习方案</text>
+        <view class="pre_share_main">
+            <text class="pre_share_main_desc">
+                据最近发展区理论，推荐进入 <text wx:if="{{predata_info.level < 5}}" class="type">基础营</text>  <text wx:elif="{{4< predata_info.level && predata_info.level< 9}}" class="type">进阶营</text> <text wx:else class="type">冲刺营</text> 学习，在自己能力水平较舒适的区域，增加一定难度的内容，让自身即不会因太难而学不懂，也有一些可挑战的成就感，适宜自己的学习方案，让自己得到最有效的提升！
+            </text>
+        </view>
+    </view>
+    <view class='pre_end'>
+        <view class='pre_end_middle'>
+            <text class="desc">课程兑换码：</text>
+            <text class="code">{{predata_info.code}}</text>
+            <button bindtap='copyText' data-text="{{predata_info.code}}">复制</button>
+        </view>
+        <view class='pre_end_end'>
+            <button bindtap='handleReduce'>去兑换训练营</button>
+        </view>
+        <view bindtap='handleLog' class="answer">答题记录</view>
+    </view>
+</view>

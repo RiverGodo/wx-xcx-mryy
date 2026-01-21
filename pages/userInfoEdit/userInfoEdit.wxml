@@ -1,0 +1,55 @@
+<view class="page-userinfo-wrap">
+  <view class="cell cell-avator" style="margin-top: 40rpx" bindtap="takeAvatar">
+    <view class="cell-label">
+      头像
+    </view>
+    <image class="avator" mode="aspectFill" src="{{userInfo.avatar_url}}"></image>
+    <image mode="aspectFit" class="cell-arrow" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/next.png"></image>
+  </view>
+  <view class="cell" bindtap="gotoEditNick">
+    <view class="cell-label">
+      昵称
+    </view>
+    <view class="cell-value">
+      {{userInfo.nickname}}
+    </view>
+    <image mode="aspectFit" class="cell-arrow" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/next.png"></image>
+  </view>
+  <view bindtap="gotoBindPhone">
+    <view class="cell">
+      <view class="cell-label">
+        手机号
+      </view>
+      <view class="cell-value">
+        {{userInfo.phone ? userInfo.phone : '未绑定'}}
+      </view>
+    </view>
+  </view>
+  <view class="cell" style="margin-top: 40rpx" bindtap="selectGrade">
+    <view class="cell-label">
+      学习阶段
+    </view>
+    <view class="cell-value">
+      {{userInfo.grade_id == 10 ? '初中' : '高中'}}
+    </view>
+    <image mode="aspectFit" class="cell-arrow" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/next.png"></image>
+  </view>
+  <view class="cell" bindtap="selectCity">
+    <view class="cell-label">
+      {{userInfo.grade_id == 10 ? '中考时间' : '高考时间'}}
+    </view>
+    <view class="cell-value">
+      {{userInfo.examination_year}}
+    </view>
+    <image mode="aspectFit" class="cell-arrow" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/next.png"></image>
+  </view>
+  <view class="cell" bindtap="goArea">
+    <view class="cell-label">
+      所在地区
+    </view>
+    <view class="cell-value">
+      {{userInfo.city_name}}
+    </view>
+    <image mode="aspectFit" class="cell-arrow" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/next.png"></image>
+  </view>
+</view>

@@ -1,0 +1,16 @@
+<!-- components/myProductItem/myProductItem.wxml -->
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+
+<view class="product_item" data-id="{{item.id}}" bindtap='tapItem'>
+  <image class="cover" src="{{item.img_url}}"></image>
+  <!-- <image class="icon" wx-if="{{item.type == 1?false:true}}" src="{{item.type == 2?'https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/video.png':'https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/audio.png'}}"></image> -->
+  <view class="content">
+    <view class="title">{{item.title}}</view>
+    <view class="detail">
+      <view wx:if="{{item.package_id != 0}}" class="tag_border">
+        <text class="tag_text">{{item.package_type}}</text>
+      </view>
+      <text class="state">{{DTC.datetime_to_date_minute(item.publishing_time)}}</text>
+    </view>
+  </view>
+</view>

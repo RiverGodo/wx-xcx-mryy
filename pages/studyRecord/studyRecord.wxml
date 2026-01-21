@@ -1,0 +1,20 @@
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+
+<view class="study-record">
+  <view class="study-record-header">
+    <view class="study-record-item">
+      <view>{{exercise_total_count}}</view>
+      <view>练习次数</view>
+    </view>
+    <view class="study-record-item">
+      <view>{{DTC.secondtominute(total_use_time)}}</view>
+      <view>练习时长</view>
+    </view>
+  </view>
+
+  <view class="study-record-body">
+    <sectionList dataSource="{{exercisesGroup}}" headerName="recordHeader" itemName="recordItem">
+    </sectionList>
+  </view>
+
+</view>

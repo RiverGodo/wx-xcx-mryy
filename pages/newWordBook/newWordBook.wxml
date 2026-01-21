@@ -1,0 +1,46 @@
+<view class="new-word-book-wrap">
+  <view class="tool-bar">
+    <view>共{{wordCount}}词</view>
+    <view class="menu">
+      <text bindtap="add" style="margin-right: 20rpx;">添加</text>
+      <text bindtap="edit">编辑</text>
+    </view>
+  </view>
+
+  <view class="body">
+    <scroll-view class="scroll" style="height: {{scrollHeight}}px;" scroll-y="true" scroll-into-view="{{newWordLocation}}">
+      <view id="{{wordGroup.key}}" class="new-word-group-item" wx:key="head_char" wx:for="{{wordGroups}}" wx:for-item="wordGroup">
+        <text class="initial-char">{{wordGroup.key}}</text>
+        <view class="new-word-item" wx:key="new_word_id" wx:for="{{wordGroup.children}}" wx:for-item="word">
+          <view wx:if="{{isShowSelector}}" class="{{isShowSelector ? 'fadeAni' : ''}}">
+            <image bindtap="handleSelectOne" data-item="{{word}}" class="radio" mode="ascpectFill" src="{{word.isChecked ? 'https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/selected.png' : ''}}"></image>
+          </view>
+          <view>
+            <view class="word">{{word.new_word}}</view>
+            <view class="explan">{{word.translation}}</view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="filter-tag" wx:if="{{wordGroups.length > 0}}">
+      <view class="filter-tag-wrap">
+        <view class="filter-tag-item" bindtap="handleGroupEvent" data-item="{{wordGroup}}" wx:key="{{wordGroup.head_char}}" wx:for="{{wordGroups}}" wx:for-index="idx" wx:for-item="wordGroup">{{wordGroup.key}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer {{isShowSelector ? 'show-footer' : 'hide-footer'}}">
+    <view class='footer-btn-container'>
+      <text class='footer-text' bindtap="handleSelectAll">全选</text>
+      <text class='footer-delete' bindtap="handleDelete">删除</text>
+    </view>
+    <view class='footer-text' bindtap="handleCancel">取消</view>
+  </view>
+
+  <view class="mask" wx:if="{{showInputNewWordWindow}}" bindtap="closeFooter"></view>
+
+  <view class="add-new-word-footer {{showInputNewWordWindow?'show-footer':'hide-footer'}}">
+    <input class="add-word-input" bindinput="inputNewWord" value="{{newWord}}" placeholder="请输入..." ></input>
+    <button class="add-word-button" loading="{{isLoading}}" disabled="{{isLoading}}" bindtap="submitNewWord">确定</button>
+  </view>
+</view>

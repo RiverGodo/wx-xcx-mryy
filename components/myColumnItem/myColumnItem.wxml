@@ -1,0 +1,8 @@
+<!--components/myColumnItem/myColumnItem.wxml-->
+<view class="column-item" bindtap="tapColumn">
+  <image class="icon" src="{{item.package_category_icon_url}}" class="icon"></image>
+  <view class="content">
+    <view class="title">{{item.name}}</view>
+    <view class="info">已更新{{item.product_count}}期</view>
+  </view>
+</view>

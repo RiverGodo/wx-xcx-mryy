@@ -1,0 +1,13 @@
+{
+  "navigationBarBackgroundColor": "#353438",
+  "navigationBarTextStyle": "white",
+  "navigationBarTitleText": "所在地区",
+  "backgroundColor": "#f6f6f8",
+  "enablePullDownRefresh": false,
+  "backgroundTextStyle": "light",
+  "disableScroll": true,
+  "onReachBottomDistance": 50,
+  "usingComponents": {
+    "wxSortPicker": "../../components/wxSortPickerView/wxSortPickerView"
+  }
+}

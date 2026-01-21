@@ -1,0 +1,86 @@
+{
+  "pages": [
+    "pages/newindex/newindex",
+    "pages/index/index",
+    "pages/bookValueAddedDetail/index",
+    "pages/myArticle/myArticle",
+    "pages/mine/mine",
+    "pages/myCoupon/myCoupon",
+    "pages/member/member",
+    "pages/study/study",
+    "pages/examAnalysis/examAnalysis",
+    "pages/evaluatingChart/evaluatingChart",
+    "pages/examResult/examResult",
+    "pages/historystudy/historystudy",
+    "pages/studyPlan/studyPlan",
+    "pages/examSingle/examSingle",
+    "pages/authorization/authorization",
+    "pages/columnHome/columnHome",
+    "pages/productHome/productHome",
+    "pages/column/column",
+    "pages/product/product",
+    "pages/presentation/presentation",
+    "pages/comment/comment",
+    "pages/userInfoEdit/userInfoEdit",
+    "pages/selectCity/selectCity",
+    "pages/editNickName/editNickName",
+    "pages/bindPhone/bindPhone",
+    "pages/wrongQuestionBook/wrongQuestionBook",
+    "pages/wrongDetail/wrongDetail",
+    "pages/studyRecord/studyRecord",
+    "pages/newWordBook/newWordBook",
+    "pages/exam/exam",
+    "pages/webView/webView",
+    "pages/loadError/loadError",
+    "pages/buyProduct/buyProduct",
+    "pages/exchange/exchange",
+    "pages/myPackage/myPackage",
+    "pages/myValueadded/myValueadded",
+    "pages/adaptiveReport/adaptiveReport",
+    "pages/adaptiveExam/adaptiveExam"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "WeChat",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#818181",
+    "selectedColor": "#f5a623",
+    "borderStyle": "white",
+    "backgroundColor": "#fff",
+    "position": "bottom",
+    "list": [
+      {
+        "pagePath": "pages/newindex/newindex",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home_selected.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/study/study",
+        "iconPath": "images/study.png",
+        "selectedIconPath": "images/study_selected.png",
+        "text": "学习"
+      },
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "images/shop.png",
+        "selectedIconPath": "images/shop_selected.png",
+        "text": "商城"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "iconPath": "images/user.png",
+        "selectedIconPath": "images/user_selected.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "navigateToMiniProgramAppIdList": [
+    "wx743da1c44b80e337",
+    "wxe37791c272b7d66b"
+  ],
+  "sitemapLocation": "sitemap.json"
+}

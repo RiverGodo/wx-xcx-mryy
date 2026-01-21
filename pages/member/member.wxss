@@ -1,0 +1,274 @@
+/* pages/member/member.wxss */
+.memberWrapper{
+  background: #000;
+  display: flow-root;
+  padding-top: 40rpx;
+}
+.memberCard{
+  position: relative;
+  margin: 40rpx auto;
+  margin-top: 0;
+  width: 690rpx;
+  height: 240rpx;
+  background: url(https://sfile.tl100.com/daily-english/banner_img/04694190222611ea87e7f94897775c99.png);
+  background-size: 100%;
+  display: flex;
+  box-shadow: 10rpx 10rpx 0 #000;
+}
+.head {
+  padding: 20rpx;
+  position: relative;
+  height: 100rpx;
+}
+.head .headpng{
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 100%;
+  border: 4rpx solid rgba(255,255,255,0.50);
+}
+.head .vippng{
+  position: absolute;
+  right: 15rpx;
+  bottom: 15rpx;
+  width: 30rpx;
+  height: 30rpx;
+}
+.des{
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.des .top .name,.des .top .memberTag{
+  float: left;
+}
+.des .top .name{
+  padding:40rpx 20rpx 0rpx 0;
+  font-size: 30rpx;
+  color: #65350F;
+  letter-spacing: 1.5rpx;
+}
+.top .memberTag{
+  margin-top:40rpx;
+  width: 120rpx;
+  height: 40rpx;
+  font-size: 24rpx;
+  text-align: center;
+  color: #65350F;
+  letter-spacing: 0;
+  line-height: 40rpx;
+  background-image: linear-gradient(48deg, #F5B24B 0%, #F1D18D 100%);
+  box-shadow: 0 0 16rpx 0 rgba(184,116,0,0.60);
+  border-radius: 26rpx;
+}
+.bottom .date{
+  padding:10rpx 20rpx 0rpx 0;
+  font-size: 20rpx;
+  color: #65350F;
+  letter-spacing: 1rpx;
+}
+.num{
+  position: absolute;
+  right: 30rpx;
+  bottom: 10rpx;
+  font-size: 24rpx;
+  color: #65350F;
+  letter-spacing: 1.2rpx;
+}
+.couponWrapper{
+  height: calc(100vh - 320rpx);
+  background: #fff;
+  border-radius: 40rpx 40rpx 0 0;
+}
+.couponWrapper .title{
+  padding-top:40rpx;
+  width: 640rpx;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.couponWrapper .title .line,.couponWrapper .title .txt{
+  flex: 1;
+}
+.couponWrapper .title .line{
+  height: 2rpx;
+  background: #EEEEEE;
+}
+.couponWrapper .title .txt{
+  text-align: center;
+  font-size: 36rpx;
+  color: #030303;
+  letter-spacing: 2rpx;
+}
+.couponScroll{
+  height: calc(100vh - 450rpx);
+}
+.couponItem{
+  position: relative;
+  margin: 30rpx auto;
+  width: 640rpx;
+  height: 152rpx;
+  background-image: linear-gradient(44deg, #F87C5F 0%, #EA4B3F 100%);
+  box-shadow: 0 0 20rpx 0 rgba(0,0,0,0.10);
+  border-radius: 8rpx;
+}
+.couponItem:not(:first-child){
+  margin-top: 30rpx;
+}
+.couponItem .couponTipPng {
+  position: absolute;
+  left: -10rpx;
+  top:10rpx;
+  width: 108rpx;
+  height: 36rpx;
+}
+.couponItem .couponDes{
+  margin-left: 98rpx;
+  width: 300rpx;
+  float: left;
+}
+.couponItem .couponDes .price{
+  font-size: 76rpx;
+  color: #FFFFFF;
+  letter-spacing: 0;
+  text-align: center;
+}
+.couponItem .couponDes .price .p{
+  position: relative;
+}
+.couponItem .couponDes .price .p::after{
+  content: "￥";
+  position: absolute;
+  left: -50rpx;
+  bottom: 10rpx;
+  font-size: 40rpx;
+}
+.couponItem .couponDes .couponTitle{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.8;
+}
+.couponItem .couponDes .couponTitle .line{
+  height: 2rpx;
+  width: 40rpx;
+  background: #EEEEEE;
+}
+.couponItem .couponDes .couponTitle .txt{
+  text-align: center;
+  font-size: 26rpx;
+  color: #FFFFFF;
+  letter-spacing: 0;
+}
+.btnWrapper{
+  float: right;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 200rpx;
+  height: 100%;
+}
+.btnWrapper .btn{
+  width: 160rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #E02020;
+  letter-spacing: 2rpx;
+  background: #FFFFFF;
+border-radius: 24rpx;
+}
+.btnWrapper .getOready .img{
+  margin-top: 15rpx;
+  width: 135.2rpx;
+  height: 135.2rpx;
+}
+.couponTipBoard{
+  position: relative;
+  margin: 0 auto;
+  padding:20rpx;
+  box-sizing: border-box;
+  width: 710rpx;
+  height: 160rpx;
+  background: #EEEEEE;
+  border-radius: 4rpx;
+  font-size: 26rpx;
+  color: #8C9095;
+  letter-spacing: 0;
+  line-height: 40rpx;
+  text-indent: 2em;
+}
+.couponTipBoard .couponTipPng{
+  position: absolute;
+  left: 20rpx;
+  width: 30rpx;
+  height: 30rpx;
+}
+.couponModal{
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0,0,0,0.70);
+}
+.couponModal .board{
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  flex-direction: column;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  padding-top: 50rpx;
+  width: 492rpx;
+  /* height: 486rpx; */
+  background: #fff;
+  border-radius: 16rpx;
+  text-align: center;
+}
+.couponModal .board .png{
+  height: 100rpx;
+}
+.couponModal .board .png .okpng{
+  margin: 0rpx auto;
+  width: 100rpx;
+  height: 100rpx;
+}
+.couponModal .board .title{
+  margin-top: 40rpx;
+  font-size: 44rpx;
+  color: #030303;
+  letter-spacing: 2rpx;
+}
+.couponModal .board .des{
+  padding: 50rpx 30rpx;
+  font-size: 28rpx;
+  color: #030303;
+  letter-spacing: 0;
+  line-height: 50rpx;
+}
+.couponModal .board .btnWrapper{
+  /* position: absolute;
+  bottom: 0; */
+  width: 100%;
+  display: flex;
+}
+.couponModal .board .btnWrapper .btn{
+  flex: 1;
+  height: 76rpx;
+  line-height: 76rpx;
+  font-size: 28rpx;
+  color: #030303;
+  letter-spacing: 2rpx;
+}
+.couponModal .board .btnWrapper .cancel{
+  background: #EEEEEE;
+  border-radius: 0 0 0 16rpx;
+}
+.couponModal .board .btnWrapper .ok{
+  background: #F5A623;
+  border-radius: 0 0 16rpx  0;
+}

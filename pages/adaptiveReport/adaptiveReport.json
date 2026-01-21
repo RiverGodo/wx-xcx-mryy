@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "测评报告",
+  "usingComponents": {
+    "chart-gunter": "../../components/chartGunter/chartGunter",
+    "chart-line": "../../components/chartLine/chartLine",
+    "chart-broken": "../../components/chartBrokenLine/chartBrokenLine",
+    "chart-radar": "../../components/chartRadar/chartRadar",
+    "model":"../../components/model/model"
+  }
+}

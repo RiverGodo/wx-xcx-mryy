@@ -1,0 +1,347 @@
+/* pages/study/study.wxss */
+/* 全局 */
+/* page{
+	padding-bottom: 40rpx;
+} */
+/* button::after{
+	border:none !important
+} */
+.highlight{
+	color:#F5A623
+   }
+  
+   
+   /* study */
+   .study{
+	padding-bottom: 40rpx;
+   }
+   .l-r {
+	width: 100%;
+	height: 50rpx;
+   }
+   .l-r .l {
+	float: left;
+   }
+   .l-r .r {
+	float: right;
+   }
+   /* top */
+   .top {
+	padding: 0 30rpx 0 42rpx;
+	height:72rpx;
+	line-height:72rpx;
+	background: rgba(245,245,247,0.85);
+   }
+   .top .top_title{
+	height:72rpx;
+	line-height: 72rpx !important;
+	opacity: 0.8;
+	font-family: PingFangSC-Regular;
+	font-size: 28rpx;
+	color: #8C9095;
+	line-height: 28rpx;
+   }
+   
+   .top .left_img{
+	width:18rpx;
+	height:12rpx;
+   }
+   .top .right_img{
+	width:36rpx;
+	height:32rpx;
+   }
+   /* content */
+   .content {
+	padding: 0 30rpx 0 42rpx;
+   }
+   .content .content_top{
+	margin:30rpx 0
+   }
+   
+   .content .content_l_title{
+	opacity: 0.8;
+   font-family: PingFangSC-Regular;
+   font-size: 30rpx;
+   color: #030303;
+   letter-spacing: 0;
+   }
+   .content .content_r_title{
+	font-family: PingFangSC-Regular;
+	font-size: 24rpx;
+	color: #8C9095;
+	letter-spacing: 0;
+	line-height: 36rpx;
+   }
+   .content .content_r_title .content_r_img{
+	width: 24rpx;
+	height: 29rpx;
+	position: relative;
+   	top: 5rpx;
+   }
+   /* scheme */
+   .content .scheme {
+	padding-left: 18rpx;
+	margin-bottom: 20rpx;
+	border-left: 2rpx solid #E8E9EA;
+   }
+   .content .scheme .scheme_title {
+	position: relative;
+	left: -36rpx;
+   top: -13rpx;
+   }
+   .content .scheme .scheme_title .tip{
+	opacity: 0.8;
+   font-family: PingFangSC-Medium;
+   font-size: 28rpx;
+   color: #F5A623;
+   }
+   .content .scheme .scheme_content {
+	text-align: right;
+	margin-left: 18rpx;
+	margin-bottom: 40rpx;
+   }
+   
+   .content .scheme .scheme_content .scheme_content_course {
+	padding: 20rpx 0;
+	border-bottom: 2rpx solid #f5f5f5;
+	display: flex;
+	opacity: 0.8;
+   font-family: PingFangSC-Regular;
+   font-size: 30rpx;
+   color: #030303;
+   }
+   .scheme_content_course .player{
+	opacity: 0.8;
+	font-family: PingFangSC-Medium;
+	font-size: 24rpx;
+	color: #F5A623;
+	line-height: 42rpx;
+	width: 148rpx;
+
+   }
+   .scheme_content_course .player .icon{
+	width:30rpx;
+	height:30rpx;
+	vertical-align: sub;
+   }
+   /* scheme_content */
+   .scheme_content{
+	background: #FFFFFF;
+   box-shadow: 0 0 8rpx 0 rgba(140,144,149,0.20);
+   border-radius: 10rpx;
+   padding:20rpx;
+   }
+	.scheme_content
+	.caption {
+	flex-grow: 1;
+	text-align: left;
+   }
+   .captions{ 
+	text-align: left;
+	width: 550rpx;
+	/* overflow: hidden;
+	word-break:break-all;
+	text-overflow:ellipsis;
+	white-space: nowrap; */
+	opacity: 0.8;
+   font-family: PingFangSC-Regular;
+   font-size: 28rpx;
+   color: #030303;
+   letter-spacing: 0;
+   }
+   
+	.scheme_content
+	.scheme_content_course_btn {
+		padding:0;
+		font-size: 21rpx;
+		width: 120rpx;
+		background: #f5a623;
+		color: #fff;
+		height: 47rpx;
+		line-height: 47rpx;
+   }
+   .scheme_content
+	.no_buy {
+		padding: 0;
+
+	font-size: 21rpx;
+	width: 120rpx;
+	background: rgba(140, 144, 149,0.15) ;
+	color: #8C9095;
+	height: 47rpx;
+	line-height: 47rpx;
+   }
+   /* scheme_content scheme_content_topic */
+   .scheme_content_topic{
+	padding:9rpx 0;
+   }
+   .scheme_content_topic .scheme_content_topic_flex{
+    display: flex;
+    height:52rpx;
+	line-height:52rpx;
+   }
+   .scheme_content_topic .caption{
+	opacity: 0.8;
+	font-family: PingFangSC-Regular;
+	font-size: 28rpx;
+	color: #030303;
+   }
+   .scheme_content_topic .info{
+	font-family: PingFangSC-Regular;
+	  font-size: 24rpx;
+	  color: #8C9095;
+   }
+   .content .scheme .scheme_title .progressd {
+	display: inline-block;
+	line-height: 27rpx;
+	text-align: center;
+   
+	width: 36rpx;
+	height: 36rpx;
+	border-radius: 55rpx;
+	background: white;
+   }
+   .content .scheme .scheme_title  .icon {
+	width: 36rpx;
+	height: 36rpx;
+	background: white;
+	position: relative;
+	top: 9rpx;
+	
+   }
+   .content .scheme .scheme_title .tip {
+	margin-left: 20rpx;
+   }
+   /* footer */
+   .footer{
+	height: 72rpx;   
+   }
+   .content-footer {
+	font-size: 30rpx;
+	width: 300rpx;
+	height: 72rpx;
+	line-height: 70rpx;
+	background: white;
+	color: #F5A623;
+	margin-top: 30rpx;
+	/* margin-bottom: 130rpx; */
+	letter-spacing: 1.08rpx;
+	border: 2rpx solid #F5A623;
+   border-radius: 13rpx;
+   }
+   .column-footer2 {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding-left: 40rpx;
+	padding-right: 20rpx;
+	box-sizing: border-box;
+	position: fixed;
+	left: 0;
+	bottom: 0;
+	background: #fff;
+	width: 100%;
+	height: 100rpx;
+	border-top: 1px solid #f5f5f5;
+	z-index: 300;
+   
+   }
+   
+   .column-footer-price-content {
+	flex: 1;
+	display: flex;
+	flex-direction: row;
+	align-items: flex-end;
+   }
+   
+   .column-footer-price {
+	font-size: 30rpx;
+	color: #030303;
+	letter-spacing: 1rpx;
+   }
+   
+   .column-footer-price-original {
+	margin-left: 10rpx;
+	margin-bottom: 4rpx;
+	font-size: 20rpx;
+	color: #8c9095;
+	letter-spacing: 0;
+	text-decoration: line-through;
+   }
+   
+   .column-footer-btn2 {
+	font-size: 30rpx;
+	width: 320rpx;
+	background: #f5a623;
+	color: #fff;
+	letter-spacing: 1.08rpx;
+   }
+   
+   
+   
+   /* model */
+   .model_title {
+	   font-family: PingFangSC-Regular;
+	   font-size: 30rpx;
+	   color: #8c9095;
+	   letter-spacing: 1rpx;
+	   text-align: center;
+	   text-align: center;
+	   padding:0 80rpx;
+	   margin:30rpx 0 50rpx 0;
+	 }
+	
+	 .model_btn {
+	   padding:0 60rpx;
+	  
+	 }
+	 .model_btn  .model_btn_middle{
+	  width: 326rpx;
+	  height: 72rpx;
+	  line-height: 72rpx;
+	  border: 2rpx solid #f5a623;
+	  border-radius: 13rpx;
+	  background: white;
+	  color: #f5a623;
+	  font-family: PingFangSC-Medium;
+	  font-size: 30rpx;
+	 }
+	 .model_btn .model_btn_left {
+	   float: left;
+	   width: 240rpx;
+	   height: 72rpx;
+	   line-height: 72rpx;
+	   border: 2rpx solid #f5a623;
+	   border-radius: 13rpx;
+	   background: white;
+	   color: #f5a623;
+	   font-family: PingFangSC-Medium;
+	   font-size: 30rpx;
+	 }
+	 .model_btn .model_btn_right {
+	   float: center;
+	   background: #f5a623;
+	   width: 352rpx;
+	   height: 76rpx;
+	   line-height: 72rpx;
+	   border: 2rpx solid #f5a623;
+	   border-radius: 13rpx;
+	   color: #ffffff;
+	   font-family: PingFangSC-Medium;
+	   font-size: 30rpx;
+	 }
+	 .ios_btn{
+		background: #f7f7f7 !important;
+		color: #939297 !important;
+		border: 1px solid #f7f7f7 !important;
+	 }
+	  .no_book{
+		margin-top: -48rpx;
+		display: block;
+		font-family: PingFangSC-Regular;
+		font-size: 15rpx;
+		color: #FFFFFF;
+		text-align: center;
+	 }
+	 

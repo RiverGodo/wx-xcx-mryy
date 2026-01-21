@@ -1,0 +1,30 @@
+<!--components/commentItem/commentItem.wxml-->
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+
+<view class="comment-item">
+  <image class="avator" mode="aspectFill" src="{{item.avatar_url}}"></image>
+
+  <view class="comment-content">
+
+    <view class="nameAndTime">
+      <view>{{item.nickname}}</view>
+      <view style='font-size: 24rpx;'> {{DTC.datetimetodate(item.create_time)}}</view>
+    </view>
+    <view class="comment-word">{{item.content}}</view>
+
+    <view wx:if="{{item.has_reply}}" class="line"></view>
+
+    <view wx:if="{{item.has_reply}}" class="author-info">
+      <view>
+        <text>作者回复</text>
+      </view>
+      <view>
+         {{DTC.datetimetodate(item.editor_create_time)}}
+      </view>
+    </view>
+
+    <view wx:if="{{item.has_reply}}" class="author-word">
+      {{item.editor_content}}
+    </view>
+  </view>
+</view>

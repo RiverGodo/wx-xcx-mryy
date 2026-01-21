@@ -1,0 +1,19 @@
+/* components/examSimpleQuestion/examSimpleQuestion.wxss */
+
+.simple-question-wrap {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+}
+
+.tag_title{
+  margin-top: 20rpx;
+  margin-left: 20rpx;
+  margin-right: 20rpx;
+  font-size: 30rpx;
+  color: #030303;
+  opacity: 0.8;
+  box-sizing: border-box;
+}

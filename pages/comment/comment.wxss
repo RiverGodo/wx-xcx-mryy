@@ -1,0 +1,60 @@
+.page-comment-wrap {
+  background: #f6f6f8;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.comment-title {
+  margin: 60rpx 30rpx;
+  opacity: 0.8;
+  font-size: 36rpx;
+  color: #030303;
+  letter-spacing: 2.16rpx;
+  line-height: 56rpx;
+}
+
+.comment-input {
+  padding-left: 30rpx;
+  padding-right: 30rpx;
+  width: 100%;
+  min-height: 260rpx;
+  background: #fff;
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  box-sizing: border-box;
+}
+
+.comment-textarea {
+  margin-top: 30rpx;
+  font-size: 28rpx;
+  height: 170rpx;
+  width: 100%;
+  margin-bottom: 10rpx;
+}
+
+.comment-placeholder {
+  font-size: 28rpx;
+  letter-spacing: 1.68rpx;
+  color: #bdbfc2;
+}
+
+.word-limit {
+  font-size: 24rpx;
+  color: #8c9095;
+  opacity: 0.5;
+}
+
+.comment-btn {
+  margin-top: 60rpx;
+  background: #f5a623;
+  border-radius: 2px;
+  width: 690rpx;
+  height: 80rpx;
+  font-size: 30rpx;
+  color: #fff;
+  letter-spacing: 1.8rpx;
+  line-height:2.6;
+}

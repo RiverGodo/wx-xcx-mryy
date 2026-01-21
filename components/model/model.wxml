@@ -1,0 +1,12 @@
+<!--index.wxml-->
+<view>
+  <view class='exchange-mode' wx:if="{{isShow}}" catchtouchmove='true'>
+    <view class='exchange-subject' wx:if="{{isShow}}" catchtouchmove='true' style="width:{{btnCount==2?'620rpx':'560rpx'}}">
+      <image wx:if="{{imgSrc}}" src='{{imgSrc}}' class='exchange-tbg' />
+     <slot></slot>
+      <view class="exchange-close"  wx:if="{{isShowClose}}" bindtap="closeModel">
+        +
+      </view>
+    </view>
+  </view>
+</view>

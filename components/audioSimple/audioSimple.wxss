@@ -1,0 +1,74 @@
+/* components/audioSimple/audioSimple.wxss */
+
+
+/** 听力 **/
+.practice-content {
+  padding: 20rpx 30rpx 0 30rpx;
+  overflow: auto;
+}
+
+.practice-listening {
+  background: #fff;
+  box-shadow: 0 0 8rpx 4rpx rgba(235, 235, 235, 0.50);
+  border-radius: 10rpx;
+  margin-bottom:20rpx;
+}
+
+.listening-name {
+  margin-left: 30rpx;
+  padding-top: 20rpx;
+  letter-spacing: 0;
+  opacity: 0.8;
+  font-size: 30rpx;
+  color: #030303;
+} 
+
+.audio-area {
+  margin: 10rpx auto 0 auto;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.audio-area .progress {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 80rpx;
+}
+
+.audio-area .progress .progress-area {
+  flex: 1;
+  height: 20px;
+  width: 100%;
+  position: relative;
+}
+
+.audio-area .progress .progresss {
+  margin: 16rpx auto;
+}
+
+.audio-area .progress .progress-tag {
+  height: 50rpx;
+  width: 50rpx;
+  background: transparent;
+  border-radius: 50%;
+  position: absolute;
+  top: -5rpx;
+  left: 0;
+  padding: 0;
+}
+
+.audio-area .progress .time {
+  opacity: 0.5;
+  font-size: 20rpx;
+  color: #030303;
+  letter-spacing: 1.8rpx;
+  text-align: center;
+  width: 100rpx;
+}
+
+
+
+
+

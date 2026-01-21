@@ -1,0 +1,11 @@
+{
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "兑换课程",
+  "backgroundColor": "#f5f5f5",
+  "backgroundTextStyle": "dark",
+  "disableScroll": true,
+  "usingComponents": {
+    "exchange-mode": "../../components/exchangeMode/index"
+  }
+}

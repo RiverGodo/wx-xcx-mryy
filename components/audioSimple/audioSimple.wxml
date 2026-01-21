@@ -1,0 +1,18 @@
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+
+<view class="practice-content">
+  <view class="practice-listening">
+    <view class="listening-name">{{title}}</view>
+
+    <view class="audio-area">
+      <view class="progress">
+        <view class="time">{{DTC.secondformat(currentTime)}}</view>
+        <view class='progress-area'>
+          <progress percent="{{progress}}" class="progresss" activeColor="orange" stroke-width="4" />
+          <image class="progress-tag" style='left:{{progressThumbLeftOffset}}px' catchtouchstart="handleTouchStart" catchtouchend='handleTouchEnd' catchtouchmove='handleTouchMove' mode="aspectFill" src="{{isPlaying ? 'https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/pause.png' : 'https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/play.png'}}"></image>
+        </view>
+        <view class="time">{{DTC.secondformat(duration)}}</view>
+      </view>
+    </view>
+  </view>
+</view>

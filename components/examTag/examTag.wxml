@@ -1,0 +1,5 @@
+<!--components/examTag/examTag.wxml-->
+<view class="exam-tag-wrap">
+  <view class="tag-title">{{tag.tag_title}}</view>
+  <view class="tag-content">{{tag.tag_content}}</view>
+</view>

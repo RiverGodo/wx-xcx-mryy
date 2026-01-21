@@ -1,0 +1,17 @@
+{
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "专项测评",
+  "backgroundColor": "#f5f5f5",
+  "enablePullDownRefresh": false,
+  "backgroundTextStyle": "dark",
+  "disableScroll": true,
+  "onReachBottomDistance": 50,
+  "usingComponents": {
+    "exam-category":"../../components/examCategory/examCategory",
+    "exam-tag":"../../components/examTag/examTag",
+    "exam-simple-question": "../../components/examSimpleQuestion/examSimpleQuestion",
+    "exam-multiple-question": "../../components/examMultipleQuestion/examMultipleQuestion",
+    "model":"../../components/model/model"
+  }
+}

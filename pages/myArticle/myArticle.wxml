@@ -1,0 +1,3 @@
+<!--pages/myArticle/myArticle.wxml-->
+<my-product-item wx:key="product_id" wx:for-index="idx" wx:for-item="product" wx:for="{{myProductList}}" item="{{product}}" />
+<text class="tip" wx:if="{{myProductList.length==0}}">暂无相关内容</text>

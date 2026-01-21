@@ -1,0 +1,150 @@
+<!--pages/study/study.wxml-->
+<wxs src="../../common/numConverter.wxs" module="NC" />
+
+<view class="study">
+	<view class="top">
+		<view class="l-r">
+			<view class="l top_title">
+				第
+				<text class="highlight">{{stageCount}}</text>
+				阶段
+				<image class='left_img' src="https://sfile.tl100.com/yytfk/wxa/images/study/doll.png" />
+			</view>
+			<view class="r" bindtap="getHistoryStudy">
+				<image class='right_img' src="https://sfile.tl100.com/yytfk/wxa/images/study/history.png" />
+			</view>
+		</view>
+	</view>
+	<view class="content">
+		<view class="l-r content_top">
+			<view class="l content_l_title">学习路径</view>
+			<view class="r content_r_title" data-history="{{true}}" bindtap='obtainReport'>
+				<image class='content_r_img' mode="aspectFill" src="https://sfile.tl100.com/yytfk/wxa/images/study/find_report.png" />
+				查看历史报告
+			</view>
+		</view>
+		<view class="scheme" wx:if="{{schedule.length>0}}">
+			<block wx:for="{{schedule}}" wx:for-item="schedule_item" wx:for-index="schedule_index">
+				<view class="scheme_title">
+					<image class="icon" src="https://sfile.tl100.com/yytfk/wxa/images/progress/{{is_buy?schedule_item.progress_index:'lock'}}.png" />
+					<text class="tip">{{schedule_item.name}}</text>
+				</view>
+				<view class="scheme_content">
+					<view
+					 class="scheme_content_course"
+					 wx:for="{{schedule_item.product_list}}"
+					 wx:for-item="product_item"
+					 wx:for-index="product_index"
+					>
+						<text class="caption">{{product_item.name}}</text>
+						<view class="player" data-product="{{product_item.id}}" bindtap='goStudy' wx:if="{{is_buy||(product_index==0&&schedule_index==0)}}">
+							<image class="icon" src="https://sfile.tl100.com/yytfk/wxa/images/study/player.png" />
+							<text wx:if="{{is_buy}}">播放</text>	
+							<text wx:else>试看</text>	
+						</view>
+						<view wx:else  class="player">
+						<image class="icon" src="https://sfile.tl100.com/yytfk/wxa/images/study/player.png" />
+							播放
+						</view>
+					</view>
+					<view
+					 class="scheme_content_topic"
+					 wx:for="{{schedule_item.question_list}}"
+					 wx:for-item="question_item"
+					 wx:for-index="question_index"
+					>
+						<view class='captions'>
+							{{question_item.description}}
+						</view>
+						<view class="scheme_content_topic_flex">
+							<view class="info caption">图书指数
+								<text  class="highlight">{{question_item.tl}}TL</text>
+							</view>
+							<button
+							 class="scheme_content_course_btn"
+							 data-question="{{question_item.user_question_id}}"
+							 data-isanswer="{{question_item.is_answer}}"
+							 style="background:{{question_item.is_answer?'#62BB00':'#F5A623'}}"
+							 bindtap='goAnswer'
+							 wx:if="{{is_buy||(schedule_index==0&&question_index==0)}}"
+						
+							>{{question_item.is_answer?'已完成':(is_buy?'去答题':'去试答')}}
+							</button>
+							<button wx:else class="no_buy" data-status="3" data-show="{{true}}" bindtap='handleGet'>去答题
+							</button>
+						</view>
+					</view>
+
+				</view>
+			</block>
+
+		</view>
+	</view>
+	<view class="footer" wx:if="{{schedule.length>0}}">
+		<button
+		 wx:if="{{pageType==1}}"
+		 class="content-footer"
+		 data-show="{{true}}"
+		 data-status="1"
+		 bindtap='handleGet'
+		>本阶段学习报告
+		</button>
+	</view>
+	<view class="column-footer2" 	  wx:if="{{false}}">
+		<view class="column-footer-price-content">
+			<text class='column-footer-price'>价格：￥{{NC.fixed2(price)}}</text>
+			<text class='column-footer-price-original' wx:if="{{price < original_price}}">{{NC.fixed2(original_price)}}</text>
+		</view>
+		<button
+		 data-status="3"
+		 data-show="{{true}}"
+		 class="column-footer-btn2"
+		 bindtap='handleGet'
+		>购买/正版验证
+		</button>
+	</view>
+	<model isShow="{{show_model}}" img-src="https://sfile.tl100.com/yytfk/wxa/images/model/m{{model_status}}.png" bindcloseModel="handleGet" data-show="{{false}}">
+		<view class="model_title">
+			<text wx:if="{{model_status==1}}">有未完成的题目，请完成所有的题目后领取</text>
+			<text wx:if="{{model_status==2}}">尚未开始做题 </text>
+			<text wx:if="{{model_status==3}}"> 购买《阅读理解》书籍的用户，微信扫描正版验证码，验证后即可<text class="highlight">免费获取</text>学习方案
+			</text>
+		</view>
+		<view class="model_btn" wx:if="{{model_status==2}}">
+			<button class="model_btn_middle" data-show="{{false}}" bindtap='handleGet'>
+				<text>继续做题</text>
+			</button>
+		</view>
+		<view class="model_btn" wx:else>
+		<!--	<button
+			 class="model_btn_left"
+			 data-history="{{false}}"
+			 bindtap='obtainReport'
+			 wx:if="{{model_status==1}}"
+			>
+				<text>领取</text>
+			</button>
+			<button class="model_btn_left" wx:if="{{model_status==3}}">
+				<text>购买图书</text>
+			</button>-->
+			<button
+			 class="model_btn_middle"
+			 wx:if="{{model_status==1}}"
+			 bindtap='handleGet'
+			 data-show="{{false}}"
+			>
+				<text>继续做题</text>
+				
+			</button>
+			<button class="model_btn_right" wx:if="{{model_status==3&&is_android}}"  bindtap="buy"> 
+				<text>购买方案</text>
+				<text class="no_book">（无实体书￥{{NC.fixed2(price)}}）</text>
+			</button>
+			<button class="ios_btn model_btn_right "  wx:if="{{model_status==3&&!is_android}}"> 
+				<text>ios不支持课程购买</text>
+			</button>
+			
+		</view>
+	</model>
+</view>
+

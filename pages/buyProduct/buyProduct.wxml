@@ -1,0 +1,48 @@
+<!--pages/buyProduct/buyProduct.wxml-->
+<wxs src="../../common/numConverter.wxs" module="NC" />
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+
+<view class="page-buy-wrap" style="padding-bottom: {{is_can_single_buy == 0 ? 100 : 200}}rpx;">
+  <view class="buy-header">
+    <image class="banner" src="{{cover_img}}" mode="aspectFill"></image>
+    <view class="buy-header-content">
+      <view class="class-header-title">{{product_name}}</view>
+      <view class="class-header-desc">{{product_short_desc}}</view>
+    </view>
+    <view class="detail">
+      <rich-text class="ql-editor" nodes="{{detail}}"></rich-text>
+    </view>
+    <view class='buy-header-info-content'>
+      <text>{{read_count}}人阅读</text>
+      <text>{{DTC.datetime_to_date_minute(update_time)}}</text>
+    </view>
+  </view>
+
+  <view class="column-body" wx:if="{{packages.length>0}}">
+    <view class="buy-body-header">相关专栏</view>
+    <column-item wx:key="package_id" wx:for="{{packages}}" wx:for-index="idx" wx:for-item="columns" item="{{columns}}" cssType="{{1}}" redirectTo="{{1}}" isAndroid="{{is_android}}"/>
+  </view>
+
+  <view class="column-footer" wx:if="{{is_can_single_buy == 1 && price == 0 && is_buy!=1}}">
+    <button class="column-footer-btn" bindtap='buy'>免费获取</button>
+  </view>
+
+  <view class="column-footer2" wx:if="{{is_can_single_buy == 1 && price != 0&&is_android}}">
+    <view class="column-footer-price-content">
+      <text class='column-footer-price'>价格：￥{{NC.fixed2(price)}}</text>
+      <text class='column-footer-price-original' wx:if="{{price < original_price}}">{{NC.fixed2(original_price)}}</text>
+    </view>
+    <button class="column-footer-btn2" bindtap='buy'>购买文章</button>
+  </view>
+  <view class="column-footer2" wx:if="{{is_can_single_buy == 1 && price != 0&&!is_android}}" >
+    <view style="flex:1">
+        <button open-type="contact" plain="true" class="contact-ios">
+          <view class="column-footer-price-content-ios">
+            <image class='zixun' src="https://sfile.tl100.com/yytfk/wxa/images/zixun.png" />
+            <text class="text">咨询</text>
+          </view> 
+        </button>
+    </view>
+    <view class="column-footer-btn2-ios">根据相关规定，ios不支持课程购买</view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+
+  <view class="circle-box" id="circle" >
+    <canvas class="circle" canvas-id="canvasArcCir" style="z-index:200">
+    </canvas>
+    <canvas class="circle" canvas-id="canvasCircle" style="z-index:100">
+    </canvas>
+    <slot></slot>
+  </view>

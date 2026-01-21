@@ -1,0 +1,21 @@
+<view class="page-selectcity-wrap">
+  <view class="search-wrap">
+    <view class="search">
+      <view class="search-area">
+        <icon type="search" size="13.6" />
+        <input confirm-type="search" value="{{searchContent}}" bindinput="hanldeInput" placeholder="请输入地区" placeholder-class="placeholder" />
+        <image class="cancel" bindtap="handleResetContent" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/close.png"></image>
+      </view>
+    </view>
+    <view class="search-content-title">地区</view>
+  </view>
+
+  <view class="search-result" wx:if="{{isShowSearchResult}}">
+    <view wx:if="{{searchList.length == 0}}" class="no-data">没有找到内容~~</view>
+    <view wx:key="city_id" class="search-result-item" wx:for="{{searchList}}" data-item="{{item}}" bindtap="citySelectedFromSearch">{{item.name}}</view>
+  </view>
+
+  <view class="area-list">
+    <wxSortPicker bindconfirm="citySelected" scrollHeight="{{scrollHeight}}" wxSortPickerData="{{citys}}"></wxSortPicker>
+  </view>
+</view>

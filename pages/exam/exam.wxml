@@ -1,0 +1,28 @@
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+<view class="page_exam_wrap">
+  <view class="exam_header">
+    <view class='exam_timer'>
+      <image class='exam_timer_icon' mode="aspectFill" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/time.png"></image>
+      <text class="exam_header_text">{{DTC.secondformat(current_time)}}</text>
+    </view>
+    <view wx:if="{{isShowQuestionNum}}">
+      <text class="current_question_num">{{current_question_num}}</text>
+      <text class="exam_header_text">/ {{question_total_count}}</text>
+    </view>
+  </view>
+  <swiper class="exam_body" current="{{currentGroupBindIndex}}" bindchange="currentGroupChange">
+    <block wx:key="group_idx" wx:for="{{questionGroup}}" wx:for-item="group" wx:for-index="group_idx">
+      <swiper-item class="exam_body_content">
+        <exam-category style="height:100%" wx:if="{{group.groupTemplete == 1}}" exam="{{group.category}}"></exam-category>
+        <exam-tag style="height:100%" wx:if="{{group.groupTemplete == 2}}" tag="{{group.tag_value}}"></exam-tag>
+        <exam-simple-question style="height:100%" wx:if="{{group.groupTemplete == 3}}" question="{{group.question_value}}" bindsingleSelectEvent="singleSelect" bindmulSelectEvent="mulSelect" bindinputEvent="inputAnswer"></exam-simple-question>
+        <exam-multiple-question style="height:100%" wx:if="{{group.groupTemplete == 4}}" groupIndex="{{group_idx}}" currentGroupIndex="{{currentGroupIndex}}" exerciseName="{{exercise_name}}" question="{{group.question_value}}" bindcurrentQuestionNumChanged="currentQuestionNumChanged" bindmoveNext="moveNext" bindmoveLast="moveLast" bindsingleSelectEvent="singleSelect" bindmulSelectEvent="mulSelect" bindinputEvent="inputAnswer" />
+        <exam-statistics style="height:100%" wx:if="{{group.groupTemplete == 5}}" exam="{{exam_category_mode}}" bindsubmit="submit" />
+      </swiper-item>
+    </block>
+  </swiper>
+  <view class="help" wx:if="{{showHelp}}" bindtap='closeHelp'>
+    <image mode="aspectFill" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/right.png"></image>
+    <image mode="aspectFill" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/left.png"></image>
+  </view>
+</view>

@@ -1,0 +1,13 @@
+{
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "我的专栏",
+  "backgroundColor": "#f5f5f5",
+  "enablePullDownRefresh": false,
+  "backgroundTextStyle": "dark",
+  "disableScroll": false,
+  "onReachBottomDistance": 50,
+  "usingComponents": {
+    "my-column-item": "../../components/myColumnItem/myColumnItem"
+  }
+}

@@ -1,0 +1,112 @@
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+<wxs src="../../common/fromConverter.wxs" module="FC" />
+
+<view class="page-product-wrap" style="padding-bottom: {{exercise_id == 0 ? 0 : 100}}rpx;">
+  <video id="myVideo" wx:if="{{type == 2}}" class="video" src="{{online_resource_url}}" autoplay="{{autoplay}}" bindtimeupdate="bindtimeupdate"></video>
+  <view wx:if="{{type == 5}}">
+    <view wx:if="{{DTC.isover(start_time) && !DTC.isover(end_time)}}">
+      <live-player src="{{online_resource_url}}" mode="live" autoplay class="video" />
+    </view>
+    <view wx:else class='live_container'>
+      <image class='live_cover' mode="aspectFill" src="{{cover_img}}"></image>
+      <view class='live_detail'>
+        <view>
+          <text class="live_text">直播时间：</text>
+          <text class="live_text">{{DTC.datatimetodayandtime(start_time,end_time)}}</text>
+        </view>
+        <view wx:if="{{!DTC.isover(start_time)}}">
+          <form report-submit bindsubmit="formSubmit" wx:if="{{!is_pre_buy}}">
+            <button formType="submit" style='margin-top:20rpx;color:#F5A623;background-color:transparent' size="mini">我要预约</button>
+          </form>
+          <text class="live_text" wx:if="{{is_pre_buy}}">已预约</text>
+        </view>
+        <text class="live_text" wx:if="{{DTC.isover(end_time)}}">已结束</text>
+      </view>
+    </view>
+  </view>
+  <view class="product-header">
+    <view class="exam_count_container" wx:if="{{type != 2 &&type != 5 && exercise_id != 0}}">
+      <text class="exam_count">{{do_exercise_count}}</text>
+      <text class="exam_count_text">做题次数</text>
+    </view>
+    <image class="header-cover" wx:if="{{type != 2 && type != 5}}" mode="aspectFill" src="{{cover_img}}"></image>
+    <view class="{{(type == 2 || type == 5)?'header-title-video':'header-title'}}">
+      {{product_name}}
+    </view>
+    <view class="{{(type == 2 || type == 5)?'header-sub-video':'header-sub'}}">
+      {{product_short_desc}}
+    </view>
+
+    <view class='audio-container' wx:if="{{type == 3 && isShowAudio}}">
+      <audio-control src="{{online_resource_url}}"></audio-control>
+    </view>
+
+    <view class="artical-content" wx:if="{{type == 1}}">
+      <view class="detail">
+        <rich-text class="ql-editor" nodes="{{detail}}"></rich-text>
+      </view>
+    </view>
+
+    <view class="{{(type == 2 || type == 5)?'header-bottom-video':'header-bottom'}}">
+      <view style="display: flex;flex-direction:row;">
+        <text wx:if="{{(type == 2|| type == 5) && exercise_id != 0}}">做题次数</text>
+        <text style="margin-right:30rpx;color:#f5a623" wx:if="{{(type == 2|| type == 5) && exercise_id != 0}}">{{do_exercise_count}}</text>
+        <text style="margin-right:30rpx">{{read_count}}人阅读</text>
+        <text>{{DTC.datetime_to_date_minute(update_time)}}</text>
+      </view>
+      <view>来源: {{FC.fromId_to_string(from)}}</view>
+    </view>
+  </view>
+
+
+  <view class="product-body">
+    <view wx:if="{{type != 1}}" class="product-body-header">简介</view>
+
+    <view class="product-body-detail" wx:if="{{type != 1}}">
+      <view class="detail" style="max-height: {{isShowExpandBtn ? 180 : null}}rpx;">
+        <rich-text class="ql-editor" nodes="{{detail}}"></rich-text>
+      </view>
+      <view class='mask' style="display:{{isShowExpandBtn ? 'flex' : 'none'}};"></view>
+      <view class="expandBtn" bindtap="hanldeExpand">
+        <text>{{isShowExpandBtn ? '显示全部' : '收起'}}</text>
+      </view>
+    </view>
+
+    <view class='seekItem' wx:if="{{type == 2}}" wx:key="seek" wx:for="{{online_resource_ex}}" wx:for-index="idx" wx:for-item="seekItem" bindtap='goseek' data-item='{{seekItem}}'>
+      <view class='currentPlay' wx:if='{{seekItem.isCurrent}}'>
+        <image class='seek_image' src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/player_play.png" />
+      </view>
+      <text wx:if='{{!seekItem.isCurrent}}' class='seek_text'>{{DTC.secondformat(seekItem.seek)}}</text>
+      <text class='{{seekItem.isCurrent ? "seek_name_highLight":"seek_name"}}'>{{seekItem.name}}</text>
+      <view class='seek_line' wx:if='{{idx != online_resource_ex.length-1}}'></view>
+    </view>
+
+    <view class="product-body-header">
+      <text>评论 ({{comment_count}})</text>
+      <view bindtap="handleWriteComment" class="comment_write_container">
+        <image class='comment_write_image' src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/comment.png" />
+        <text class='comment_write_text'>写评论</text>
+      </view>
+    </view>
+
+    <view class="comment-wrapper">
+      <view wx:if="{{comments.length==0}}" class="no-comment">
+        暂无评论
+      </view>
+      <view wx:else class="comment-list" style="max-height: {{isShowExpandCommentBtn ? null : null}}rpx;">
+        <comment-item wx:key="comment_id" wx:for="{{comments}}" wx:for-index="idx" wx:for-item="comment" item="{{comment}}" />
+      </view>
+      <!--<view wx:if="{{exercise_id !=0 && comments.length> 0 && isShowExpandCommentBtn}}">
+        <view class='mask'></view>
+        <view class="expandBtn" bindtap="hanldeCommentExpand">
+          <text>显示全部</text>
+        </view>
+      </view>-->
+    </view>
+
+  </view>
+
+  <view class="product-footer" wx:if="{{exercise_id != 0}}">
+    <button bindtap="startLearning" class="product-footer-btn">开始练习</button>
+  </view>
+</view>

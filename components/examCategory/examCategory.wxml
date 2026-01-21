@@ -1,0 +1,12 @@
+<!--components/examCategory/examCategory.wxml-->
+<view class="exam-category-wrap">
+  <text class="exam-title">{{exam.exam_title}}</text>
+  <view class="exam-info">本试卷难度{{exam.level}}分，总分{{exam.total_score}}分</view>
+  <view class="exam-category-container">
+    <view class="exam-category-title">共分为{{exam.categorys.length}}部分：</view>
+    <view class="exam-category-item" wx:key="category_id" wx:for="{{exam.categorys}}" wx:for-index="idx" wx:for-item="category">
+      <text class="exam-category-item-name">{{category.category_title}}</text>
+      <text class="exam-category-item-score">{{category.score}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "single-selection": "../../components/singleSelection/singleSelection",
+    "multiple-selection": "../../components/multipleSelection/multipleSelection",
+    "filling-blank": "../../components/fillingBlank/fillingBlank"
+  }
+}

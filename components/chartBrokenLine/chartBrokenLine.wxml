@@ -1,0 +1,4 @@
+<!--index.wxml-->
+<view class="container">
+  <ec-canvas id="mychart-dom-line"  class="ec_canvas" bind:init="echartInit" canvas-id="mychart-line" ec="{{ ects }}"></ec-canvas>
+</view>

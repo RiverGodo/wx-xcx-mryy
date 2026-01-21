@@ -1,0 +1,15 @@
+{
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "图书英语",
+  "backgroundColor": "#f5f5f5",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "disableScroll": false,
+  "onReachBottomDistance": 50,
+  "usingComponents": {
+    "column-item": "../../components/columnItem/columnItem",
+    "column-items": "../../components/columnItems/columnItems",
+    "product-item": "../../components/productItem/productItem"
+  }
+}

@@ -1,0 +1,57 @@
+/* components/examCategory/examCategory.wxss */
+
+.exam-category-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 80rpx 50rpx;
+}
+
+.exam-title {
+  text-align: center;
+  font-size: 40rpx;
+  color: #030303;
+  letter-spacing: 0;
+  line-height: 72rpx;
+}
+
+.exam-info {
+  margin-top: 100rpx;
+  border-left: 4rpx solid #f5a623;
+  padding-left: 30rpx;
+  font-size: 36rpx;
+  color: #030303;
+  letter-spacing: 0;
+}
+
+.exam-category-container {
+  margin-left: 34rpx;
+  margin-top: 40rpx;
+}
+
+.exam-category-title{
+  font-size: 28rpx;
+  color: #8c9095;
+  letter-spacing: 0;
+  margin-bottom: 40rpx;
+}
+
+.exam-category-item {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.exam-category-item-name {
+  font-size: 32rpx;
+  color: #8c9095;
+  letter-spacing: 0;
+}
+
+.exam-category-item-score {
+  font-size: 32rpx;
+  color: #8c9095;
+  letter-spacing: 0;
+}

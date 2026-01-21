@@ -1,0 +1,60 @@
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+<view wx:if="{{exam_status==1}}" class="img_auto">
+  <view class="intros" hidden="{{show_img}}">
+    <image class='all_img' bindload="imgLoad" mode="widthFix" src="https://sfile.tl100.com/yytfk/wxa/images/examSingle/detail2.jpg" />
+    <view class="fiexd_bottom">
+      <button class="bottom_btn eval" data-status="2" bindtap="checkTab">去测评</button>
+    </view>
+  </view>
+</view>
+<view wx:if="{{exam_status==2}}" class="img_auto">
+  <view class="exam-category-wrap">
+    <text class="exam-title">英语阅读能力测试</text>
+    <view class="exam-info">共计{{question_total_count}}道题，约15分钟答题时间</view>
+    <view class="exam-category-container">
+      <view class="exam-category-title">系统自动计算学生阅读能力，输出学生阅读测评报告，给出细化提分建议，学生针对性练习提升</view>
+      <view class="exam-category-item">
+        <text class="exam-category-item-name">单选题</text>
+        <text class="exam-category-item-score">{{question_total_count}}道</text>
+      </view>
+    </view>
+  </view>
+  <button class="bottom_btn" data-status="3" bindtap="checkTab">开始测评</button>
+</view>
+<view wx:if="{{exam_status==3}}" class="page_exam_wrap">
+  <view class="exam_header">
+    <view class='exam_timer'>
+      <image class='exam_timer_icon' mode="aspectFill" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/time.png" />
+      <text class="exam_header_text">{{DTC.secondformat(current_time)}}</text>
+    </view>
+    <view>
+      <text class="current_question_num">{{currentGroupBindIndex+1}}</text>
+      <text class="exam_header_text">/ {{question_total_count}}</text>
+    </view>
+  </view>
+  <!-- 答案{{questionGroup[currentGroupBindIndex].question_value.answer}} -->
+  <swiper class="exam_body" current="{{currentGroupBindIndex}}" data-currentindex="{{currentGroupBindIndex}}" bindtouchstart="currentGroupStart" bindtouchend="currentGroupChange">
+    <block wx:key="group_idx" wx:for="{{questionGroup}}" wx:for-item="group" wx:for-index="group_idx">
+      <swiper-item class="exam_body_content">
+        <exam-simple-question style="height:100%" wx:if="{{group.groupTemplete == 3}}" question="{{group.question_value}}" bindsingleSelectEvent="singleSelect" bindmulSelectEvent="mulSelect" bindinputEvent="inputAnswer" />
+      </swiper-item>
+    </block>
+  </swiper>
+  <view class="statistics-footer">
+    <button class="statistics-footer-btn" wx:if="{{question_total_count!=currentGroupBindIndex+1}}" bindtap='nextSubject'>
+      下一题
+    </button>
+    <button class="statistics-footer-btn" wx:else bindtap='submitTap'>提交领取测评报告</button>
+  </view>
+  <view class="help" wx:if="{{showHelp}}" bindtap='closeHelp'>
+    <image mode="aspectFill" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/right.png" />
+    <image mode="aspectFill" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/left.png" />
+  </view>
+  <model isShow="{{show_model}}" bindcloseModel="setShowModel" data-show="{{false}}">
+    <view class="model_title">有未完成的题目，测评结果可能不够准确确定领取吗？</view>
+    <view class="model_btn">
+      <button class="model_btn_left" bindtap='obtainReport'>领取</button>
+      <button class="model_btn_right" data-show="{{false}}" bindtap='setShowModel'>继续做题</button>
+    </view>
+  </model>
+</view>

@@ -1,0 +1,27 @@
+/* components/examTag/examTag.wxss */
+
+.exam-tag-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  height: 100%;
+  padding: 30rpx;
+}
+
+.tag-title {
+  margin-top: -200rpx;
+  border-left: 4rpx solid #f5a623;
+  padding-left: 30rpx;
+  color: #030303;
+  font-size: 36rpx;
+}
+
+.tag-content{
+  margin-left: 30rpx;
+  margin-top: 40rpx;
+  font-size: 32rpx;
+  color: #8C9095;
+  letter-spacing: 0;
+  line-height: 50rpx;
+}

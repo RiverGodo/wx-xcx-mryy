@@ -1,0 +1,57 @@
+<!--components/singleSelection/singleSelection.wxml-->
+<view>
+  <view class='parent_analysis_container' wx:if="{{parent}}">
+    <view class="body_title" wx:if="{{parent.analysis_trans}}">全文翻译</view>
+    <view class='body_text' wx:if="{{parent.analysis_trans}}">{{parent.analysis_trans}}</view>
+
+    <view class="body_title">全文解析</view>
+    <!-- <video wx:if="{{isShowResource && parent.analysis_resource_type == 2}}" class="video" src="{{parent.analysis_resource_url}}"></video> -->
+    <view class="video" wx:if="{{isShowResource && parent.analysis_resource_type == 2}}" data-src="{{parent.analysis_resource_url}}" bindtap='playVideo'>
+      <image mode="aspectFill" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/video_cover.jpg"></image>
+    </view>
+    <audio-simple class="audio" wx:if="{{isShowResource && parent.analysis_resource_type == 1}}" title="听力音频" src="{{parent.analysis_resource_url}}"></audio-simple>
+    <view class="body_text">
+      <rich-text class="ql-editor" style="line-height: 2;" nodes="{{parent.analysis}}"></rich-text>
+    </view>
+  </view>
+
+  <view class="problem">
+    <rich-text class="ql-editor" nodes="{{newTitle}}"></rich-text>
+  </view>
+
+  <view class="option_container">
+    <view data-option="{{option}}" wx:for="{{options}}" wx:key="idx" wx:for-index="idx" wx:for-item="option" class="option">
+      <view wx:if="{{option.state == 1}}" class='right_option'>{{option.index}}</view>
+      <view wx:if="{{option.state == 2}}" class='wrong_option'>{{option.index}}</view>
+      <view wx:if="{{option.state == 3}}" class='normal_option'>{{option.index}}</view>
+      <view wx:if="{{!option.isImg}}" class="option_content">{{option.option}}</view>
+      <image wx:if="{{option.isImg}}" class="option_img" src='{{option.src}}'></image>
+    </view>
+   
+  </view>
+
+  <view class='analysis_container'>
+    <view class="result_container">
+      <text>正确答案是</text>
+      <text class='right_text'>{{answer_str}}</text>
+      <text>你的答案是</text>
+      <text wx:if="{{question.answer_state == 1}}" class="right_text">{{my_answer_str}}</text>
+      <text wx:if="{{question.answer_state != 1}}" class="wrong_text">{{my_answer_str}}</text>
+      <text>回答</text>
+      <text>{{my_answer_result_str}}。</text>
+    </view>
+
+    <view class="body_title" wx:if="{{question.analysis_trans}}">翻译</view>
+    <view class='body_text' wx:if="{{question.analysis_trans}}">{{question.analysis_trans}}</view>
+
+    <view class="body_title">解析</view>
+    <!-- <video wx:if="{{isShowResource && question.analysis_resource_type == 2}}" class="video" src="{{question.analysis_resource_url}}"></video> -->
+    <view class="video" wx:if="{{isShowResource && question.analysis_resource_type == 2}}" data-src="{{question.analysis_resource_url}}" bindtap='playVideo'>
+      <image class='video_image' mode="aspectFill" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/video_cover.jpg"></image>
+    </view>
+    <audio-simple class="audio" wx:if="{{isShowResource && question.analysis_resource_type == 1}}" title="听力音频" src="{{question.analysis_resource_url}}"></audio-simple>
+    <view class="body_text">
+      <rich-text class="ql-editor" style="line-height: 2;" nodes="{{question.analysis}}"></rich-text>
+    </view>
+  </view>
+</view>

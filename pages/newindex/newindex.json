@@ -1,0 +1,14 @@
+{
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "英语提分快",
+  "backgroundColor": "#f5f5f5",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "disableScroll": false,
+  "onReachBottomDistance": 50,
+  "usingComponents": {
+    "column-item": "../../components/columnItems/columnItems",
+    "product-items": "../../components/productItems/productItems"
+  }
+}

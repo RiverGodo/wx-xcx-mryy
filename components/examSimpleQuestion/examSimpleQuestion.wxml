@@ -1,0 +1,9 @@
+<!--components/examSimpleQuestion/examSimpleQuestion.wxml-->
+<scroll-view class="simple-question-wrap" scroll-y="{{true}}">
+  <view class="tag_title" wx:if="{{question.tag_title}}">
+    <text>{{question.tag_title}}</text>
+  </view>
+  <single-selection wx:if="{{question.question_type == 1}}" question="{{question}}" bindsingleSelectEvent="singleSelect" />
+  <multiple-selection wx:if="{{question.question_type == 2}}" question="{{question}}" bindmulSelectEvent="mulSelect" />
+  <filling-blank wx:if="{{question.question_type == 3}}" question="{{question}}" bindinputEvent="inputAnswer" />
+</scroll-view>

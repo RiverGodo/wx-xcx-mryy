@@ -1,0 +1,44 @@
+.exchange-mode {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+.exchange-subject {
+  width: 620rpx;
+  background-color: #fff;
+  padding-bottom: 60rpx;
+  margin: 206rpx auto;
+  position: relative;
+  overflow: hidden;
+
+  /* position: absolute;
+  left: 100rpx;
+  top: 169rpx; */
+  /* border-radius: 20rpx; */
+  /* z-index: 999; */
+}
+.exchange-close {
+  font-size: 80rpx;
+  position: absolute;
+  top: -18rpx;
+  right: 12rpx;
+  transform: rotate(45deg);
+  color: #a3a6aa;
+  font-weight: 100;
+  font-family: PingFangSC-Regular;
+}
+
+
+.exchange-tbg {
+  width: 178rpx;
+  height: 178rpx;
+  border-radius: 178rpx;
+  margin: 0 auto;
+  display: block;
+  margin-top:50rpx;
+}
+

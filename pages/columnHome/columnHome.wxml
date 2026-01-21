@@ -1,0 +1,8 @@
+<!--pages/columnHome/columnHome.wxml-->
+<view class="page-column-home-wrap">
+  <view wx:for="{{columns}}" wx:for-item="columns"  wx:for-index="idx" wx:key="package_id">
+    <column-item   is-android="{{is_android}}"  item="{{columns}}" cssType="{{1}}" />
+    <!-- wx:if="{{columns.package_type === 0}}" -->
+    <!-- <column-items wx:else  is-android="{{is_android}}"  item="{{columns}}" cssType="{{1}}" /> -->
+  </view>
+</view>

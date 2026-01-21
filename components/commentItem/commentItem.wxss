@@ -1,0 +1,86 @@
+/* components/commentItem/commentItem.wxss */
+
+.comment-item {
+  display: flex;
+  flex-direction: row;
+}
+
+.avator {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+}
+
+.comment-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-left: 20rpx;
+  box-sizing: border-box;
+}
+
+.nameAndTime {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row;
+  opacity: 0.5;
+  font-size: 28rpx;
+  color: #030303;
+}
+
+.comment-word {
+  display: -webkit-box;
+  word-break: break-all;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 10;
+  font-size: 28rpx;
+  color: #030303;
+  margin-top: 20rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.8;
+}
+
+.line {
+  width: 100%;
+  height: 1rpx;
+  background-color: #ebebeb;
+}
+
+.author-info {
+  margin-top: 30rpx;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  align-items: center;
+}
+
+.author-info view {
+  font-size: 28rpx;
+  color: #030303;
+}
+
+.author-info view text {
+  padding-left: 15rpx;
+  opacity: 0.5;
+}
+
+.author-info view:first-child {
+  border-left: 6rpx solid #f5a623;
+}
+
+.author-info view:last-child {
+  opacity: 0.5;
+  font-size: 24rpx;
+}
+
+.author-word {
+  opacity: 0.8;
+  font-size: 28rpx;
+  color: #030303;
+  letter-spacing: 4rpx;
+  margin-top: 20rpx;
+  margin-bottom: 50rpx;
+}

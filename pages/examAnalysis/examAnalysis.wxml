@@ -1,0 +1,26 @@
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+
+<view class="page_exam_wrap">
+  <view class="exam_header">
+    <text class="exam_header_text">{{current_category_name}}</text>
+    <view wx:if="{{isShowQuestionNum != 0}}">
+      <text class="current_question_num">{{current_question_num}}</text>
+      <text class="exam_header_text"> / {{question_total_count}}</text>
+    </view>
+  </view>
+
+  <swiper class="exam_body" current="{{currentGroupBindIndex}}" bindchange="currentGroupChange">
+    <block wx:key="group_idx" wx:for="{{questionGroup}}" wx:for-item="group" wx:for-index="group_idx">
+      <swiper-item class="exam_body_content">
+        <analysis-simple-question style="height:100%" wx:if="{{group.groupTemplete == 3}}" question="{{group.question_value}}" groupIndex="{{group_idx}}" currentGroupIndex="{{currentGroupIndex}}" isShowResource="{{true}}" bindplayVideo="playVideo"/>
+        <analysis-multiple-question style="height:100%" wx:if="{{group.groupTemplete == 4}}" groupIndex="{{group_idx}}" currentGroupIndex="{{currentGroupIndex}}" exerciseName="{{exercise_name}}" question="{{group.question_value}}" bindcurrentQuestionNumChanged="currentQuestionNumChanged"
+          bindmoveNext="moveNext" bindmoveLast="moveLast" bindplayVideo="playVideo"/>
+      </swiper-item>
+    </block>
+  </swiper>
+
+  <view class='video_popup' wx:if="{{isShowVideo}}" >
+    <view class='empty_wrap' bindtap='closePlayVideo'></view>
+    <video class="video" src="{{video_src}}" autoplay="{{true}}"></video>
+  </view>
+</view>

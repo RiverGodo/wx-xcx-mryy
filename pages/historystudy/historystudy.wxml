@@ -1,0 +1,2 @@
+<!--pages/historystudy/historystudy.wxml-->
+<study-schedule page-type="{{2}}" history-report="{{history_report}}" stage-count="{{stage_count}}" scheme="{{scheme}}" ></study-schedule>

@@ -1,0 +1,26 @@
+<!--components/examStatistics/examStatistics.wxml-->
+<scroll-view class="exam_statistics_wrap" scroll-y>
+  <view class="category_item" wx:key="category_id" wx:for="{{exam.categorys}}" wx:for-item="category">
+    <view class="category_name">{{category.category_title}}</view>
+    <view class="question_container">
+      <block wx:key="question_id" wx:for="{{category.questions}}" wx:for-item="question" wx:for-index="idx">
+        <view wx:if="{{question.sub_objective == 1 && question.my_answers}}" class="question_item  question_item_done" style="{{(idx+1)%5 == 0?'margin-right:0rpx;':'margin-right: 72.5rpx;'}}">
+          <view class='question_item_index_done'>{{question.num}}</view>
+        </view>
+        <view wx:if="{{question.sub_objective == 1 && !question.my_answers}}" class="question_item  question_item_index_done" style="{{(idx+1)%5 == 0?'margin-right:0rpx;':'margin-right: 72.5rpx;'}}">
+          <view class='question_item_index'>{{question.num}}</view>
+        </view>
+        <view wx:if="{{question.sub_objective != 1 && question.my_answers}}" class="question_item question_item_done" style="{{(idx+1)%5 == 0?'margin-right:0rpx;':'margin-right: 72.5rpx;'}}">
+          <view class='question_item_index_done'>{{question.num}}</view>
+        </view>
+        <view wx:if="{{question.sub_objective != 1 && !question.my_answers}}" class="question_item" style="{{(idx+1)%5 == 0?'margin-right:0rpx;':'margin-right: 72.5rpx;'}}">
+          <view class='question_item_index'>{{question.num}}</view>
+        </view>
+      </block>
+    </view>
+  </view>
+</scroll-view>
+
+<view class="statistics-footer">
+  <button class="statistics-footer-btn" bindtap='submitTap'>交卷并查看结果</button>
+</view>

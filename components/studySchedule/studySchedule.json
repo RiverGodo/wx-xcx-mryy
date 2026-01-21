@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "progressd": "../progress/progress",
+    "model":"../model/model"
+    }
+}

@@ -1,0 +1,25 @@
+<!-- pages/myCoupon/myCoupon.wxml -->
+<view class="couponItem" wx:for="{{couponList}}" wx:for-item="item" wx:key="index">
+  <view class="leftPrice">
+    <text class="price">{{item.value}}</text>
+  </view>
+  <view class="rightDes">
+    <view class="top">
+      <view class="num">
+        {{item.code}}
+      </view>
+      <view class="btn" data-text="{{item.code}}" bind:tap="copyTxt">
+        复制
+      </view>
+    </view>
+    <view class="bottom">
+      <text class="des">
+        有效期至：{{item.end_time}}（剩余{{item.left}}天）
+      </text>
+    </view>
+  </view>
+</view>
+<view class="couponTipBoard">
+  <image class="couponTipPng" src="https://sfile.tl100.com/daily-english/banner_img/b7c280e0217111ea97011dfcc39e53ed.png" />
+        使用方法，复制券码→打开有赞商城→图书教育官方直营店→点击底部菜单栏【我的订单】→点击优惠券→点击兑换码→输入串码，即可兑换优惠券，消费时，立即抵扣。
+</view>

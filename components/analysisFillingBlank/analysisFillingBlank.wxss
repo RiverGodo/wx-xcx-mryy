@@ -1,0 +1,68 @@
+/* components/fillingBlank/fillingBlank.wxss */
+.problem {
+  opacity: 0.8;
+  font-size: 30rpx;
+  color: #030303;
+  letter-spacing: 0;
+  line-height: 50rpx;
+  padding: 30rpx;
+}
+
+.video {
+  margin-left: 30rpx;
+  margin-right: 30rpx;
+  width: 690rpx;
+  height: 388rpx;
+  background: #030303;
+  overflow: hidden;
+}
+
+.analysis_container{
+  border-top: 1px solid #eee;
+  padding: 40rpx 0rpx;
+}
+
+.result_container {
+  margin-left: 30rpx;
+  margin-right: 30rpx;
+  display: flex;
+  flex-direction: row;
+  font-size: 28rpx;
+  color: #030303;
+  letter-spacing: 0;
+}
+
+.right_text {
+  font-size: 28rpx;
+  color: #15cc6a;
+  letter-spacing: 0;
+}
+
+.wrong_text {
+  font-size: 28rpx;
+  color: #f16b31;
+  letter-spacing: 0;
+}
+
+.body_title {
+  font-size: 28rpx;
+  color: #8c9095;
+  letter-spacing: 0;
+  margin-top:40rpx;
+  margin-bottom:20rpx;
+  margin-left: 30rpx;
+  margin-right: 30rpx;
+}
+
+.body_text {
+  margin-left: 30rpx;
+  margin-right: 30rpx;
+  font-size: 28rpx;
+  color: #030303;
+  letter-spacing: 0;
+}
+
+.parent_analysis_container{
+  border-bottom: 1px solid #eee;
+  padding-bottom: 40rpx;
+}

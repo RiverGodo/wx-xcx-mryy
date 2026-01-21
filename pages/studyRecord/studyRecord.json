@@ -1,0 +1,13 @@
+{
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "学习记录",
+  "backgroundColor": "#f5f5f5",
+  "enablePullDownRefresh": false,
+  "backgroundTextStyle": "dark",
+  "disableScroll": false,
+  "onReachBottomDistance": 50,
+  "usingComponents": {
+    "sectionList": "../../components/sectionList/sectionList"
+  }
+}

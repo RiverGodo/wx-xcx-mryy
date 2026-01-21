@@ -1,0 +1,4 @@
+<!--index.wxml-->
+<view class="container">
+  <ec-canvas class="gunter_canvas" id="mychart-dom-bar" canvas-id="mychart-bar" bind:init="echartInit"  ec="{{ ec_bar }}"></ec-canvas>
+</view>

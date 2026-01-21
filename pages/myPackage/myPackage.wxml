@@ -1,0 +1,3 @@
+<!--pages/myPackage/myPackage.wxml-->
+<my-column-item wx:key="package_id" wx:for-index="idx" wx:for-item="package" wx:for="{{myPackageList}}"item="{{package}}" />
+<text class="tip" wx:if="{{myPackageList.length==0}}">暂无相关内容</text>

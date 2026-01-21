@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "学习方案",
+  "usingComponents": {
+    "study-schedule": "../../components/studySchedule/studySchedule"
+    }
+}

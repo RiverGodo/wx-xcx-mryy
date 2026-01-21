@@ -1,0 +1,59 @@
+<!--components/sectionList/sectionList.wxml-->
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+<wxs src="../../common/numConverter.wxs" module="NC" />
+
+<template name="recordHeader">
+  <view class="recordHeader">
+    <view>{{key}}</view>
+    <view>{{children.length}}题</view>
+  </view>
+</template>
+
+<template name="recordItem">
+  <view class="recordItem-warp" bindtap='handleTapRecordItem' data-logid="{{log_id}}">
+    <view class="recordItem">
+      <view class="recordItem-title">
+        <view class="tag_border" wx:if="{{package_category_name}}">
+          <text>{{package_category_name}}</text>
+        </view>
+        <view class="title">
+          {{name}}
+        </view>
+      </view>
+      <view class="recordItem-date">共{{total_count}}题 用时{{DTC.secondtominute(use_time)}} {{DTC.datetime_to_date_minute(create_time)}}</view>
+    </view>
+    <view class="recordItem-score-container" wx:if="{{exercise_type == 1}}">
+      <text class='recordItem-score'>{{total_score }}</text>
+      <text class='recordItem-score-text'>得分</text>
+    </view>
+    <view class="recordItem-score-container" wx:if="{{exercise_type != 1}}">
+      <view>
+        <text class='recordItem-score'>{{NC.fixed(right_percent*100)}}</text>
+        <text class='recordItem-score-text' style='color:#15cc6a;'>%</text>
+      </view>
+      <text class='recordItem-score-text'>正确率</text>
+    </view>
+  </view>
+</template>
+
+<template name="wrongItem">
+  <view class="wrongItem-wrapper" data-questionid="{{is_group?question_article_id:question_id}}" data-isgroup="{{is_group}}" data-item="{{item}}" bindtouchmove="wrongItemtouchMove" bindtouchstart="wrongItemtouchStart" bindtap="handleWrongTap">
+    <view class="wrongItem" style="transform: translateX({{showDelBtn ? -100 : 0}}px)">
+      <view class="wrongItem-date">
+        <text>{{createTime}}</text>
+        <text wx:if="{{is_group}}">共错{{count}}题</text>
+      </view>
+      <rich-text class="{{is_group?'wrongItem-article ql-editor':'wrongItem-title ql-editor'}}" rich-text nodes="{{is_group?article_content:question_content}}"></rich-text>
+    </view>
+    <view catchtap="handleDelItem" data-questionid="{{is_group?question_article_id:question_id}}" data-isgroup="{{is_group}}" data-item="{{item}}" class="wrongItemDelBtn" style="right: {{showDelBtn ? 0 : -100}}px">
+      删除
+    </view>
+  </view>
+</template>
+
+<view wx:key="{{idx}}" wx:for="{{dataSource}}" wx:for-index="idx" wx:for-item="item">
+  <view bindtap="handleExpandChild" data-item="{{item}}">
+    <template is="{{headerName}}" data="{{...item}}" />
+  </view>
+  <template is="{{itemName}}" data="{{...child_item, item}}" wx:key="child_idx" wx:if="{{item.isExpand}}" wx:for="{{item.children}}" wx:for-index="child_idx" wx:for-item="child_item" />
+</view>

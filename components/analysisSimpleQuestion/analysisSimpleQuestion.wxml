@@ -1,0 +1,9 @@
+<!--components/examSimpleQuestion/examSimpleQuestion.wxml-->
+<scroll-view class="simple-question-wrap" scroll-y="{{true}}">
+  <view class="tag_title" wx:if="{{question.tag_title}}">
+    <text>{{question.tag_title}}</text>
+  </view>
+  <analysis-single-selection wx:if="{{question.question_type == 1}}" question="{{question}}" bindsingleSelectEvent="singleSelect" isShowResource="{{currentGroupIndex == groupIndex && isShowResource}}" parent="{{parent}}" bindplayVideo="playVideo" />
+  <analysis-multiple-selection wx:if="{{question.question_type == 2}}" question="{{question}}" bindmulSelectEvent="mulSelect" isShowResource="{{currentGroupIndex == groupIndex && isShowResource}}" parent="{{parent}}" bindplayVideo="playVideo" />
+  <analysis-filling-blank wx:if="{{question.question_type == 3}}" question="{{question}}" bindinputEvent="inputAnswer" isShowResource="{{currentGroupIndex == groupIndex && isShowResource}}" parent="{{parent}}" bindplayVideo="playVideo" />
+</scroll-view>

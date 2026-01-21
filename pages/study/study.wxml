@@ -1,0 +1,10 @@
+<!--pages/study/study.wxml-->
+<view class="no_study" wx:if="{{is_study==2}}">
+	<image class="no_study_img" src="https://sfile.tl100.com/yytfk/wxa/images/study/no_study.png" />
+	<view class="no_study_title">
+		当前暂无学习方案 </view>
+	<button class="no_study_btn" bindtap="obtainEvalua">测评获取</button>
+</view>
+<view wx:if="{{is_study==1}}" >
+     <study-schedule  page-type="{{1}}" scheme="{{scheme}}" stage-count="{{stage_count}}"  history-report="{{history_report}}" ></study-schedule>
+</view>

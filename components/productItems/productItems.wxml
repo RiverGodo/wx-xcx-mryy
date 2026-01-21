@@ -1,0 +1,89 @@
+<!-- components/productItems/productItems.wxml -->
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+<wxs src="../../common/numConverter.wxs" module="NC" />
+<view wx:if="{{item.element_type_index == 1}}" class="second">
+  <view class="{{item.camp_open_time !== null && item.camp_close_time !== null?'column-item-home':'column-item'}}" bindtap="tapChannel">
+    <image class="icon" src="{{item.icon_url}}"></image>
+    <view class="content">
+      <view class="content-top">
+        <view wx:if="{{item.camp_open_time !== null && item.camp_close_time !== null && show_illegal_video}}">
+          <image wx:if="{{DTC.comparetime(item.on_sale_time,item.camp_open_time,item.camp_close_time) == 1}}" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/indextype1.png"></image>
+          <image wx:if="{{DTC.comparetime(item.on_sale_time,item.camp_open_time,item.camp_close_time) == 2}}" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/indextype2.png"></image>
+          <image wx:if="{{DTC.comparetime(item.on_sale_time,item.camp_open_time,item.camp_close_time) == 3}}" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/indextype3.png"></image>
+          <image wx:if="{{DTC.comparetime(item.on_sale_time,item.camp_open_time,item.camp_close_time) == 4}}" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/indextype4.png"></image>
+        </view>
+        <view class="title">{{item.name}}</view>
+      </view>
+      <view wx:if="{{item.camp_open_time !== null && item.camp_close_time !== null}}" class="sub_titles">
+        <text>{{DTC.datetimetodate(item.camp_open_time)}} 至 {{DTC.datetimetodate(item.camp_close_time)}}</text>
+      </view>
+      <!-- <view class="info">已更新{{item.product_count}}期 | {{item.buy_count}}人订阅 | {{item.price}}元</view> -->
+      <view class="detail">
+        <!-- <view wx:if="{{item.price != 0 && item.is_buy == 0&&isAndroid}}" class='detail-price-content'>
+        <text class='detail-price-int' >￥{{NC.getInt(item.price)}}</text>
+        <text class='detail-price-float' >{{NC.getFloat(item.price)}}</text>
+        <text class='detail-original-price' wx:if="{{item.price < item.original_price}}">￥{{NC.fixed2(item.original_price)}}</text>
+      </view>
+      <view wx:elif="{{item.price == 0 && item.is_buy == 0}}" class='detail-price-free'>免费</view>
+      <view wx:elif="{{item.is_buy == 1}}" class='detail-price-hasbuy'>已订阅</view>
+      <view wx:else class='detail-price-hasbuy'  style="color:#8c9095">未订阅</view>
+      <text class="people-number">{{item.user_count}}人订阅</text>
+      <text class='detail-text'>更新{{item.issue}}期</text> -->
+        <text class="detailItem people-number">{{item.user_count}}人订阅</text>
+        <text class='detailItem detail-text'>更新{{item.issue}}期</text>
+        <view class="detailItem" wx:if="{{item.is_buy == 0 && isAndroid}}">
+          <view wx:if="{{item.price != 0}}" class='detail-price-content'>
+            <text class='detail-original-price' wx:if="{{item.price < item.original_price}}">
+              ￥{{NC.fixed2(item.original_price)}}
+            </text>
+            <text class='detail-price-int'>￥{{NC.getInt(item.price)}}</text>
+            <text class='detail-price-float'>{{NC.getFloat(item.price)}}</text>
+          </view>
+          <view wx:elif="{{item.price == 0}}" class='detailItem detail-price-free'>免费</view>
+        </view>
+        <view class="detailItem oreadyOrder" wx:else>已订阅</view>
+      </view>
+    </view>
+    <!-- <view class="button-container">
+    <view wx:if="{{item.is_buy == 0}}" class="subscribe-button" catchtap="handleSubscribe">
+      <text class="subscribe-text">＋ 订阅</text>
+    </view>
+    <view wx:else class="subscribe-button subscribe-button-subscribed">
+      <text class="subscribe-text subscribe-text-subscribed">已订阅</text>
+    </view>
+  </view> -->
+  </view>
+</view>
+<view wx:else class="first">
+  <view class="product_item" bindtap='tapItem' wx:if="{{show_illegal_video?true:(item.element_type_index !== 3)}}">
+    <image class="cover" src="{{item.cover_img}}"></image>
+    <!-- {{item.cover_img}} -->
+    <image class="iconCover" wx:if="{{item.element_type_index == 1 || item.element_type_index == 2?false:true}}" src="{{item.element_type_index == 3?'https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/video.png':'https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/audio.png'}}"></image>
+    <view class="content">
+      <view class="title">{{item.name}}</view>
+      <view class="sub_title">{{item.short_desc}}</view>
+      <view class="detail">
+        <view class="detailItem tag_border">
+          <text class="tag_text">{{item.element_type}}</text>
+        </view>
+        <view class="detailItem state">{{item.user_count}}人阅读</view>
+        <!-- <text class="state" style='margin-left:10rpx'>{{DTC.datetime_to_date_minute(item.on_sale_time)}}</text> -->
+        <view wx:if="{{item.price != 0 && isAndroid}}" class='detailItem detail-price-content'>
+          <text class='detail-price-float'>{{NC.getFloat(item.price)}}</text>
+          <text class='detail-price-int'>￥{{NC.getInt(item.price)}}</text>
+        </view>
+        <view wx:elif="{{item.price == 0 && isAndroid}}" class='detailItem detail-price-free'>
+          免费
+        </view>
+        <view wx:else class='detailItem detail-price-free'></view>
+      </view>
+      <!-- <view class="detail" wx:if="{{item.is_try_view == 1}}">
+      <view class="tag_border_green">
+        <text class="tag_text_green">试看</text>
+      </view>
+
+      <text class="state">{{item.package_name}}</text>
+    </view> -->
+    </view>
+  </view>
+</view>

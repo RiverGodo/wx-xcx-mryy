@@ -1,0 +1,285 @@
+<view class="page_chart" catchtouchmove="{{show_intro?true:''}}">
+	
+	<view class='bg'>
+		<image class="img" src="https://sfile.tl100.com/yytfk/wxa/images/evaluatingChart/bg.png" />
+		<text class="mem"></text>
+		<text class="lines"/>
+	</view>
+	
+	<!--个人阅读能力-->
+	<view class="chart info">
+		<view class="user_scores">
+			{{userInfo.nickname}}的阅读能力:
+			<text class="scores" style="{{parse.setStyleColor(average_scores)}}">{{average_scores}}TL</text> 
+		</view>  
+		<view class="user_tap">
+			<view class="tab_detail">
+				<image class="tab_img" src="https://sfile.tl100.com/yytfk/wxa/images/evaluatingChart/crown.png" />
+				<text>阅读水平：</text>
+				<text  class="tab_color">{{avg_grade}}</text>
+			</view>
+			<view class="tab_detail" >
+				<image class="tab_img" src="https://sfile.tl100.com/yytfk/wxa/images/evaluatingChart/time.png" />
+				<text>阅读时间：</text>
+				<text class="tab_color">{{answer_time}} /篇</text>
+			</view>
+			<view class="tab_detail" style="width:100%">
+				<image class="tab_img" src="https://sfile.tl100.com/yytfk/wxa/images/evaluatingChart/grade.png" />
+				<text>全省排名：</text>
+				<text class="tab_color">恭喜你超越了全省{{rank}}的学生</text>
+			</view>
+		</view>
+		<image class="link link_l" src="https://sfile.tl100.com/yytfk/wxa/images/evaluatingChart/link.png" />
+		<image class="link link_r" src="https://sfile.tl100.com/yytfk/wxa/images/evaluatingChart/link.png" />
+	</view>
+	<!--图书指数对应表-->
+	<view class="region chart" wx:if="{{average_scores>0}}">
+		<view class="chart_title">
+			<text class="tilte">图书指数对应表</text>
+			<image class="region_intro" bindtap="modelIntro" data-status="{{true}}" src="https://sfile.tl100.com/yytfk/wxa/images/evaluatingChart/intro.png" />
+		</view>
+		<view  class="re_img">
+			<image class="re_image" mode="widthFix" src="http://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/adaptiveTl-{{level}}.png" />
+		</view>
+    <view class="re_des">
+      您的阅读能力为<text class="num">{{average_scores}}TL</text>，对应能力等级为<text class="num">{{level}}级</text> <image class="re_image" data-status="{{true}}" bindtap="modelDes"  src="https://sfile.tl100.com/yytfk/wxa/images/evaluatingChart/intro.png" />
+    </view>
+		<view class="re_content">
+			<view class="re_icon">
+				<image class="re_icon_image" src="https://sfile.tl100.com/yytfk/wxa/images/evaluatingChart/yes.png" />
+			</view>
+			<view  class="re_title">
+				根据<text class="re_color" bindtap="modelIntro" data-status="{{true}}"   >图书指数</text>计算结果{{parse.tlExponent(avg_grade)}}
+			</view>
+		</view>
+	</view>
+	<!--阅读理解相对排名-->
+	<view class="line chart" wx:if="{{average_scores>0}}">
+		<view class="chart_title">
+			<text class="tilte">排名情况</text>
+			<text class="tilte_small">* 红色竖线即是您所在的分数区间</text>
+		</view>
+		<chart-line level="{{average_scores}}" leadRank="{{rank}}" class="chart_line" />
+	</view>
+	<view class="radar chart" wx:if="{{rader_data.length>0}}">
+		<view class="chart_title">
+			<text class="tilte">知识点掌握情况</text>
+		</view>
+		<chart-radar raderData="{{rader_data}}" class="chart_radar" />
+		<chart-gunter gunterData="{{gunter_data}}" sections="{{gunter_section}}" class="chart_radar" />
+		<view  class="gunter_legend">
+			<block class="gunter_block" wx:for="{{gunter_section}}" wx:item="{{item}}">
+				<view>
+					<view class="gunter_color" style="background:{{item.color}}"></view>{{item.name}}
+				</view>
+			</block> 
+			<view>
+				<view class="gunter_color"><image class="gunter_svg" src="https://sfile.tl100.com/yytfk/wxa/images/evaluatingChart/person.png" /></view>个人能力
+			</view>
+		</view>
+		<view class="dashed"></view>
+		<view class="result">
+			<view class="re_tilte">
+				此图详细的反映了您的知识点掌握情况
+			</view>
+			<view class="result_block" wx:for="{{pie_data}}" wx:for-item="pies" wx:for-index="pies_idx">
+				<text class="label"></text>
+				<view class="result_detail">
+					您的{{knowledgePoint[pies_idx]}}水平属于【{{pies[1]}}】,{{pies[3]}}
+				</view>
+			</view>
+		</view>
+		<!-- <view class="answer_record" wx:if="{{page_type==1&&type==1}}">
+			<button class="find_study_footer" data-status="1" bindtap='handleStudy'>查看学习方案</button>
+			<button class="answer_btn"   bindtap='handleGet' bindtap="getHistoryEvaluating">查看答题记录</button>
+		</view> -->
+	</view>
+	<!--折线图-->
+	<view class="broken chart" wx:if="{{type==2&&broken_date.length>0}}">
+		<view class="chart_title">
+			<text class="tilte">分数变化趋势</text>
+		</view>
+		<view class="broken_block" >
+			<view class="broken_flex">
+				<view class="broken_flex_left">
+				{{cur_time}}
+				</view>
+				<view  class="broken_flex_right">
+					<text wx:for="{{gunter_data}}" wx:item="{{item}}"  wx:index="{{index}}" class="label label{{index+1}}" >{{item.name}}：{{item.coord}}</text>
+					<text class="label"></text>
+				</view>
+			</view>
+			<view class="chart-broken" wx:if="broken_data.length>0">
+					<chart-broken brokenDate="{{broken_date}}" brokenData="{{broken_data}}"></chart-broken>
+			</view>
+			<view class="broken_flex_right broken_bom">
+				<view class="label" wx:for="{{gunter_data}}" wx:item="{{item}}"  wx:index="{{index}}">
+					<text class="tip  label{{index+1}}">一</text>{{item.name}}
+				</view>
+			</view>
+			<view class="chart-broken" wx:if="broken_score_date.length>0">
+					<chart-broken brokenDate="{{broken_date}}" brokenData="{{broken_score_date}}"></chart-broken>
+			</view>
+			<view class="result_block" wx:for="{{parse.brokenTitle()}}" wx:item="item" >
+				<text class="label"></text>
+				<view class="result_detail">
+					{{item}}
+				</view>
+			</view>
+			<button class="broken_footer" wx:if="{{page_type==1}}"  data-status="1" bindtap='handleStudy'>继续下阶段学习</button>
+		</view>
+    
+	</view>
+  <view class="chart">
+    <view class="chart_title">
+			<text class="tilte">推荐学习方案</text>
+		</view>
+    <view class="recommend">
+    据最近发展区理论，推荐进入 <text wx:if="{{level>=1 && level<=4}}" class="recommendCom">基础营</text><text wx:if="{{level>=5 && level<=8}}" class="recommendCom">进阶营</text><text wx:if="{{level>=9}}" class="recommendCom">冲刺营</text> 学习，在自己能力水平较舒适的区域，增加一定难度的内容，让自身即不会因太难而学不懂，也有一些可挑战的成就感，适宜自己的学习方案，让自己得到最有效的提升！
+    </view>
+    <view class="recommendNum">
+      <text wx:if="{{code}}">课程兑换码：</text><text class="num" wx:if="{{code}}">{{code}}</text><view class="copy" wx:if="{{code}}" bind:tap="copy">复制</view><text wx:else>课程兑换码：本批次兑换码已发放完毕，请联系微信号【TLJY000】获取最新兑换码</text>
+    </view>
+    <button class="recommendBtn" bind:tap="toExchange">去兑换训练营</button>
+  </view>
+  <view class="answerBtn" bindtap='handleGet' bindtap="getHistoryEvaluating">
+    答题记录
+  </view>
+	<!--<view class="pie-flex chart" wx:if="{{pie_data.length>0}}" >
+		<view class="chart_title ">
+			<text class="tilte">知识点掌握百分比</text>
+		</view>
+		<view class="pie" wx:for="{{pie_data}}" wx:for-item="pies" wx:for-index="pies_idx">
+			<view class="pie_chart" > 
+				<chart-pie pieValue="{{pies[0]}}" mychartPie="mychart_pie{{pies_idx}}"  pieIndex="{{pies_idx}}"/>
+			</view>
+			<view>
+				<view class="title top">{{knowledgePoint[pies_idx]}}</view>
+				<view class="title grade">
+					<text style="color:{{pies[2]}}">(等级{{pies[1]}})</text>
+				</view>
+			</view>
+		</view>
+	</view>
+	
+	<view class="chart find_study" wx:if="{{page_type==1}}">
+		<view class="find_study_title">针对你的学习情况及测评结果，我们结合全国老生状态大数据，给出<text class="highlight">专属你的提升方案建议</text>，快去点击查看吧！</view>
+		
+  </view>-->
+
+  <!-- 等级说明 -->
+  <cover-view class='exchange-mode' style="top:{{scrollTop}}px" wx:if="{{show_des}}" catchtouchmove='true'>
+		<cover-view class='exchange-subject' hidden="{{hidden_intro}}"  style="width:620rpx">
+			<cover-view class="m_top_title">
+					等级说明
+			</cover-view>
+			<cover-view class="m_solid"></cover-view>
+			<cover-view class="m_detail" >
+				<cover-view wx:for="{{parse.des()}}" wx:item="{{item}}">
+					<cover-view  class="m_content">
+						<cover-view  class="m_text">{{item}}</cover-view>
+						<!-- <cover-image wx:else class="m_img"  bindload="imgLoad" src="{{item.img}}" /> -->
+					</cover-view>
+				</cover-view>
+			</cover-view>
+			<cover-view class="model_btn" bindtap="modelDes" data-status="{{false}}">我知道了</cover-view>
+			<cover-view class="exchange-close"   bindtap="modelDes" data-status="{{false}}">
+			+
+			</cover-view>
+		</cover-view>
+	</cover-view>
+	<!--说明弹框（cover为了覆盖echarts）-->
+	<cover-view class='exchange-mode' style="top:{{scrollTop}}px" wx:if="{{show_intro}}" catchtouchmove='true'>
+		<cover-view class='exchange-subject' hidden="{{hidden_intro}}"  style="width:620rpx">
+			<cover-view class="m_top_title">
+					说明
+			</cover-view>
+			<cover-view class="m_solid"></cover-view>
+			<cover-view class="m_detail" >
+				<cover-view wx:for="{{parse.intro()}}" wx:item="{{item}}">
+					<cover-view class="m_title">
+						{{item.title}}
+					</cover-view>
+					<cover-view  class="m_content">
+						<cover-view  class="m_text" wx:if="{{item.content}}">{{item.content}}</cover-view>
+						<cover-image wx:else class="m_img"  bindload="imgLoad" src="{{item.img}}" />
+					</cover-view>
+				</cover-view>
+			</cover-view>
+			<cover-view class="model_btn" bindtap="modelIntro" data-status="{{false}}">我知道了</cover-view>
+			<cover-view class="exchange-close"   bindtap="modelIntro" data-status="{{false}}">
+			+
+			</cover-view>
+		</cover-view>
+	</cover-view>
+	
+		
+
+</view>
+
+
+<wxs module="parse">
+    module.exports = {
+        setStyleColor : function( item ){
+		   var arr =["#FF7875","#FF9C6E","#FFC069","#FFD666","#95DE64","#5CDBD3","#69C0FF","#85A5FF","#B37FEB"]
+		   var num =parseInt(item/10)-1
+		   if(num>=8){
+			num=8 
+		   }
+		   if(num<=0){
+			num=0
+		   }
+            return 'color:' + arr[num];
+        },
+	   tlExponent:function(i){
+		   var tl_arr = [
+			   "您的英语阅读能力较差，您的基础较差，阅读能力极其有限，建议您从背单词着手，丰富词汇量才能理解文章呀！",
+			   "您的英语阅读能力中等，您有一定基础，但词汇量不足，语法不熟练，阅读能力比较有限，建议您从背单词及语法方面着手，夯实基础才能更好理解内容准确答疑！",
+			   "您的英语阅读能力及格，您基础比较扎实，理解文章大意基本没有问题，但部分知识点掌握不太牢固，句子中出现的生词，词义猜测不准确，导致答题的时候仍然会有丢分项，建议您丰富词汇量，并加强知识点掌握能力。继续努力，距离优秀只差一步了！",
+			   "恭喜您！您的英语阅读能力优秀，您基础扎实，词汇量丰富，语法应用熟练，知识点掌握扎实，但是可不要骄傲，继续努力，加油～满分试卷等着你。来深入学习解题技巧，打破瓶颈，取得更高的分数吧！",
+		   ]
+		   switch(i){
+			   case "较差": return tl_arr[0];break;
+			   case "中等": return tl_arr[1];break;
+			   case "及格": return tl_arr[2];break;
+			   case "优秀": return tl_arr[3];break;
+		   }
+	   },
+	   intro:function(){
+		   var tl_arr = [
+			   {
+				   title:"图书指数是什么？",
+				   content:"图书教育集团利用项目反应理论中的逻辑三参数模型及TL难度指数计算公式，通过对阅读文本的测量和对学生能力的测量，分别得出阅读文本的难度和学生的能力水平等数据即为图书指数。"
+			   },
+			    {
+				   title:"图书指数有什么用？",
+				   content:"通过测试，能得出学生阅读能力的图书指数，并在此基础上为其进行推荐合适的书籍及学习做题方案，从而有针对性的帮助学生在循序渐进（从易到难）的过程中，提高英语阅读能力。"
+			   },
+			    {
+				   title:"图书指数对应表",
+				   img:"http://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/state4.png"
+			   },
+		   ]
+		   return tl_arr
+     },
+     
+
+
+     des:function(){
+       des_arrr = [
+        "图书指数是基于适性教育的思想，依托历年图书联考的沉淀数据，经过数据清洗、试题参数估计、学生能力估计和垂直等值之后，修订出来的衡量阅读文本可读性，也即阅读文章的难度的计量标尺。为了符合用户理解习惯，我们将图书指数的区间范围变换至0至100。",
+        "图书阅读等级水平是结合图书指数和学生实际水平而修订出来的评价性指标。在修订等级的过程中，我们邀请多位教研、教学专家和一线教师，从阅读能力的角度，对学生群体进行画像，确立了三个主要等级。在此基础上，我们采用bookmark方法对每种等级所应该流畅阅读的文本进行了筛选、划分，形成了等级化的基础题库。",
+        "由于在修订图书指数的过程中，我们预先考虑了学生能力的因素，因此，图书指数在衡量文本难度与学生能力之间具备等价性，可以直接进行计算。等价性的特征使得我们可以直接计算学生对每一篇文章的“读懂”的概率，我们将学生对每一个等级内全部文章读懂的概率进行平均处理，作为学生对当前能力等级的掌握概率，若高于80%则视为掌握，反之则视为未掌握。"
+       ]
+       return des_arrr
+     },
+	   brokenTitle:function(){
+		   var title_arr=[
+			   "折线图直观的反映着你一段时间内的学习成果，从图中来看，这段时间内，你的英语阅读能力正在稳步提升，戒骄戒躁，继续保持呦，来进行下一阶段的学习吧！",
+			   "折线图直观的反映着你一段时间内的学习成果，从图中来看，这段时间内，学习效果不大好呢，不要灰心，集中精力，提起斗志，为了让折线图上升继续下一阶段的战斗吧！",
+			   "折线图直观的反映着你一段时间内的学习成果，从图中来看，这段时间内，阅读能力有升有降，似乎不大稳定，也许是知识点掌握不好，也许是某次做题时粗心大意，不管怎样，总结经验，记住教训，为了让折线图一路上升而努力吧！"
+		   ]
+		   return title_arr
+	   },
+    }
+</wxs>

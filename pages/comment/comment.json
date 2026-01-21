@@ -1,0 +1,10 @@
+{
+  "navigationBarBackgroundColor": "#353438",
+  "navigationBarTextStyle": "white",
+  "navigationBarTitleText": "写评论",
+  "backgroundColor": "#f6f6f8",
+  "enablePullDownRefresh": false,
+  "backgroundTextStyle": "light",
+  "disableScroll": true,
+  "onReachBottomDistance": 50
+}

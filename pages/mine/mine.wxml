@@ -1,0 +1,69 @@
+<view class="page-mine-wrap">
+
+  <view class="my-header">
+    <image class="my-banner-img" mode="aspectFill" src="https://sfile.tl100.com/daily-english/banner_img/b2a54d70214111ea87e7f94897775c99.jpg"></image>
+
+    <view class="my-avater">
+      <image class="my-avater-img" mode="aspectFill" src="{{userInfo.avatar_url}}"></image>
+      <image wx:if="{{userInfo.is_member}}" class='my-avater-sex' mode="aspectFill" src="{{'https://sfile.tl100.com/daily-english/banner_img/aa8433c0215c11ea87e7f94897775c99.png'}}"></image>
+    </view>
+    <view class="edit-container" bindtap="gotoEditInfo">
+      <image class="edit-icon" mode="aspectFill" src="https://sfile.tl100.com/daily-english/banner_img/631a00d0214511ea87e7f94897775c99.png"></image>
+      <text class="edit-text">编辑资料</text>
+    </view>
+  </view>
+
+   <view class="user-name-container">
+      <text class="user-name">{{userInfo.nickname}}</text>
+   </view> 
+  <view class="my-header-content">
+    <view class="my-record">
+      <view class="my-record-item" bindtap="gotostudyRecord">
+        <text class="my-record-item-count">{{studyRecord.exercise_count}}</text>
+        <text class="my-record-item-text">学习记录</text>
+      </view>
+      <view class="my-record-item" bindtap="gotowrongQueBook">
+        <text class="my-record-item-count">{{studyRecord.wrong_question_count}}</text>
+        <text class="my-record-item-text">错题本</text>
+      </view>
+      <view class="my-record-item" bindtap="gotoNewWordBook">
+        <text class="my-record-item-count">{{studyRecord.new_word_count}}</text>
+        <text class="my-record-item-text">生词本</text>
+      </view>
+    </view>
+  </view>
+  <image class="member" data-page="member" wx:if="{{userInfo.is_member}}" bindtap='changePage' src="https://sfile.tl100.com/daily-english/banner_img/5d5de090215d11ea87e7f94897775c99.png" />
+  <view class='cellItem' bindtap='exchange'>
+    <image class="leftPng" src="https://sfile.tl100.com/daily-english/banner_img/f73ea7c0214511ea97011dfcc39e53ed.png" />
+    <text class="midTxt">兑换课程</text>
+    <image class="rightArrow" src="https://sfile.tl100.com/daily-english/banner_img/2b537ae0214611ea97011dfcc39e53ed.png" />
+  </view>
+  <!-- <button type="primary" size='mini' style='margin-top:30rpx;margin-bottom:60rpx;width:240rpx;height:72rpx;line-height:70rpx;background: #ffffff;color: #F5A623;border: 1rpx solid #F5A623;' bindtap='exchange'>兑换课程</button> -->
+
+  <view class='split'></view>
+  <view class='cellItem' data-page="myPackage" bindtap='changePage'>
+    <image class="leftPng" src="https://sfile.tl100.com/daily-english/banner_img/3908ee70214811ea97011dfcc39e53ed.png" />
+    <text class="midTxt">我的专栏</text>
+    <image class="rightArrow" src="https://sfile.tl100.com/daily-english/banner_img/2b537ae0214611ea97011dfcc39e53ed.png" />
+  </view>
+  <view class='cellItem' data-page="myArticle" bindtap='changePage'>
+    <image class="leftPng" src="https://sfile.tl100.com/daily-english/banner_img/492b7c50214811ea97011dfcc39e53ed.png" />
+    <text class="midTxt">我的文章</text>
+    <image class="rightArrow" src="https://sfile.tl100.com/daily-english/banner_img/2b537ae0214611ea97011dfcc39e53ed.png" />
+  </view>
+  <view class='cellItem' data-page="myValueadded" bindtap='changePage'>
+    <image class="leftPng" src="https://sfile.tl100.com/daily-english/banner_img/55fe9110214811ea97011dfcc39e53ed.png" />
+    <text class="midTxt">我的增值</text>
+    <image class="rightArrow" src="https://sfile.tl100.com/daily-english/banner_img/2b537ae0214611ea97011dfcc39e53ed.png" />
+  </view>  
+  <view class='cellItem' data-page="myCoupon" bindtap='changePage' style="border-bottom: 1px solid #EEEEEE;" wx:if="{{userInfo.is_member}}">
+    <image class="leftPng" src="https://sfile.tl100.com/daily-english/banner_img/df4d2490217011ea87e7f94897775c99.png" />
+    <text class="midTxt">我的优惠券</text>
+    <image class="rightArrow" src="https://sfile.tl100.com/daily-english/banner_img/2b537ae0214611ea97011dfcc39e53ed.png" />
+  </view> 
+  <!-- <view class="my-fav-title">我的订阅</view>
+
+  <text class="no_data" wx:if="{{packages.length == 0}}">暂无订阅</text>
+  
+  <column-edit-item bindcancelSubscript="cancelSubscript" wx:key="package_id" wx:for-index="idx" wx:for-item="package" wx:for="{{packages}}" item="{{package}}" /> -->
+</view>

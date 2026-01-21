@@ -1,0 +1,32 @@
+.study-record-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 70rpx;
+  padding-bottom: 70rpx;
+  border-bottom: 1rpx solid #EEEEEE;
+}
+
+.study-record-item {
+  text-align: center;
+  flex: 0 0 40%;
+  border-right: 2rpx solid #eee;
+}
+
+.study-record-item:last-child {
+  border-right: 0;
+}
+
+.study-record-item view:first-child {
+  opacity: 0.8;
+  font-size: 40rpx;
+  color: #030303;
+  letter-spacing: 0;
+}
+
+.study-record-item view:last-child {
+  font-size: 20rpx;
+  color: #8c9095;
+  letter-spacing: 0;
+  margin-top: 20rpx;
+}

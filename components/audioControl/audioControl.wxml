@@ -1,0 +1,20 @@
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+
+<view class="audio-wrap">
+  <view class="audio-progress-container">
+    <view class="time">{{DTC.secondformat(currentTime)}}</view>
+    <view class='progress-area'>
+      <progress activeColor="#F5a623" percent="{{progress}}" stroke-width="2" />
+      <image style="left:{{progressThumbLeftOffset}}px" catchtouchstart="handleTouchStart" catchtouchend='handleTouchEnd' catchtouchmove='handleTouchMove' src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/thumb.png" class="progress-tag"></image>
+    </view>
+    <view class="time">{{DTC.secondformat(duration)}}</view>
+  </view>
+
+  <view class="audio-control-container">
+    <image data-type="-1" bindtap="handleControlSpeed" class="rewind" mode="aspectFit" src="{{'https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/rewind.png'}}"></image>
+
+    <image bindtap="handlePlayAudio" mode="aspectFit" src="{{isPlaying ? 'https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/pause_big.png' : 'https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/play_big.png'}}" style="width:120rpx;height:120rpx;"></image>
+
+    <image data-type="1" bindtap="handleControlSpeed" class="forward" mode="aspectFit" src="{{'https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/fast_forward.png'}}"></image>
+  </view>
+</view>

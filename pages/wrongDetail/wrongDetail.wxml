@@ -1,0 +1,15 @@
+<view class="wrong_detail_wrap">
+  <view class="exam_header" wx:if="{{question.group_type == 2}}">
+    <text class="exam_header_text">{{current_category_name}}</text>
+    <view wx:if="{{isShowQuestionNum != 0}}">
+      <text class="current_question_num">{{current_question_num}}</text>
+      <text class="exam_header_text"> / {{question_total_count}}</text>
+    </view>
+  </view>
+
+  <view style="flex: 1;overflow: hidden;">
+    <analysis-simple-question style="height:100%" wx:if="{{question.group_type == 1}}" question="{{question}}" groupIndex="0" currentGroupIndex="0" />
+    <analysis-multiple-question style="height:100%" wx:if="{{question.group_type == 2}}" groupIndex="0" currentGroupIndex="0" exerciseName="{{exercise_name}}" question="{{question}}" bindcurrentQuestionNumChanged="currentQuestionNumChanged" bindmoveNext="moveNext" bindmoveLast="moveLast" />
+  </view>
+
+</view>

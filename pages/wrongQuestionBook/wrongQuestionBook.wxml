@@ -1,0 +1,25 @@
+<view class="wrong-question-book">
+  <!-- <view class="wrong-que-book-header" style="width: {{headerWidth}}px">
+    <view wx:for="{{categoryGroups}}" wx:key="{{item.category_id}}">
+      <text class="item {{current_category_id == item.category_id ? 'active' : ''}}" bindtap="handleChangePage" data-id="{{item.category_id}}">{{item.category_name}}</text>
+    </view>
+  </view> -->
+  <view class='wrong-question-book-header' bindtap='selectCategoty'>
+    <text class="header-text">{{currentSelectCategory.category_name}}</text>
+    <image wx:if="{{!isShowSelectPanel}}" class='wrong-question-book-header-icon' mode="aspectFit" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/down.png"></image>
+     <image wx:if="{{isShowSelectPanel}}" class='wrong-question-book-header-icon' mode="aspectFit" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/up.png"></image>
+  </view>
+  <scroll-view class="wrong-que-book-body" scroll-y>
+    <wrong-item wx:key="question_id" wx:for="{{currentSelectCategory.questions}}" wx:for-index="cquestion_idx" wx:for-item="question" item="{{question}}" bindremove="remove">
+    </wrong-item>
+  </scroll-view>
+
+  <view class='mask' wx:if="{{isShowSelectPanel}}" bindtap='selectCategoty'></view>
+
+  <scroll-view class='selectPanel' wx:if="{{isShowSelectPanel}}" scroll-y>
+    <view class='category_item' wx:key="category_id" wx:for="{{categoryGroups}}" wx:for-index="category_idx" wx:for-item="category" data-category="{{category}}" bindtap='selectChange'>
+      <text class="{{currentSelectCategory.category_id == category.category_id?'selected_text':'normal-text'}}">{{category.category_name}}</text>
+      <image wx:if="{{currentSelectCategory.category_id == category.category_id}}" class='selected-icon' mode="aspectFit" src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/checked.png"></image>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,97 @@
+.video_popup {
+  position: absolute;
+  top:0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.empty_wrap{
+  position: absolute;
+  top:0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.video {
+  width: 750rpx;
+  height: 422rpx;
+}
+
+.page_exam_wrap {
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+}
+
+/** header **/
+.exam_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30rpx;
+  height: 90rpx;
+  border-bottom: 1px solid #ebebeb;
+  border-top: 1px solid #ebebeb;
+  box-sizing: border-box;
+}
+
+.exam_timer {
+  display: flex;
+  align-items: center;
+}
+
+.exam_timer_icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 10rpx;
+}
+
+.exam_header_text {
+  font-size: 32rpx;
+  color: #8c9095;
+  letter-spacing: 0;
+  font-weight: lighter;
+}
+
+.current_question_num {
+  font-size: 60rpx;
+  color: #f5a623;
+  letter-spacing: 0;
+  font-weight: lighter;
+}
+
+/** body **/
+.exam_body {
+  flex: 1;
+}
+
+.exam_body_content {
+  display: flex;
+  flex-direction: column;
+}
+/** help **/
+.help {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 50rpx;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.help image {
+  width: 200rpx;
+  height: 200rpx;
+}

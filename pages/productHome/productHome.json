@@ -1,0 +1,13 @@
+{
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "全部文章",
+  "backgroundColor": "#f5f5f5",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "disableScroll": false,
+  "onReachBottomDistance": 50,
+  "usingComponents": {
+    "product-item": "../../components/productItem/productItem"
+  }
+}

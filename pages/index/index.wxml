@@ -1,0 +1,42 @@
+<!--index.wxml-->
+<view class="page-home-wrap">
+  <!-- <live-player src="rtmp://live.xuege100.com/AppName/StreamName?auth_key=1522127279-0-0-9688222c664d3f2455f75bc0aad27039" mode="live" autoplay style="width: 300px; height: 225px;" bindstatechange="statechange" binderror="error"/> -->
+
+  <view class="banner">
+    <swiper circular="{{true}}" indicator-dots="{{true}}" autoplay="{{true}}" indicator-color="rgba(255, 255, 255, .5)" indicator-active-color="rgba(255, 255, 255, 1)">
+      <block wx:for="{{banners}}" wx:for-index="idx" wx:key="{{idx}}">
+        <swiper-item>
+          <image src="{{item.cover_img}}" mode="aspectFill" data-href="{{item.href}}" bindtap='bannerTap' />
+        </swiper-item>
+      </block>
+    </swiper>
+  </view> 
+
+  <view class="column">
+    <view class="column-header">
+      <text>文章</text>
+      <view bindtap="handleMoreProduct" class="index-flex">
+        <text>更多</text>
+        <image src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/more.png"></image>
+      </view>
+    </view>
+    <product-item newclassType="0" wx:key="product_id" wx:for="{{products}}" wx:for-index="idx" wx:for-item="product" item="{{product}}" isShowTag="{{true}}" canClick="{{true}}"/>
+  </view>
+
+  <view class="column">
+    <view class="column-header">
+      <text>专栏</text>
+      <view bindtap="handleMoreColumn" class="index-flex">
+        <text>更多</text>
+        <image src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/more.png"></image>
+      </view>
+    </view>
+    <view wx:for="{{columns}}" wx:for-item="column" wx:for-index="idx">
+      <!-- <column-item wx:if="{{column.package_type===0}}" newclassType='0' wx:key="package_id"  is-android="{{is_android}}" item="{{column}}" /> -->
+      <column-items  newclassType='0' wx:key="package_id"  is-android="{{is_android}}" item="{{column}}" />
+    </view>
+    
+  </view>
+
+  
+</view>

@@ -1,0 +1,12 @@
+<view class="page-comment-wrap">
+  <view class="comment-title">
+    {{name}}
+  </view>
+
+  <view class="comment-input">
+    <textarea class="comment-textarea" bindinput="handleGetText" maxlength="{{maxNum}}" auto-focus placeholder="请输入评论内容" placeholder-class="comment-placeholder" />
+    <view class="word-limit">{{textNum}}/{{maxNum}}</view>
+  </view>
+
+  <button class="comment-btn" bindtap="handleSubmit" loading="{{isLoading}}" disabled="{{isLoading}}">提交</button>
+</view>

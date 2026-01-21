@@ -1,0 +1,4 @@
+<!--pages/productHome/productHome.wxml-->
+<view class="page-column-home-wrap">
+    <product-item wx:key="product_id" wx:for="{{products}}" wx:for-index="idx" wx:for-item="product" item="{{product}}" isShowTag="{{true}}" canClick="{{true}}" isAndroid="{{is_android}}" />
+</view>

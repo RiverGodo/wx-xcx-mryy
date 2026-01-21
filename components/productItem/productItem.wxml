@@ -1,0 +1,56 @@
+<!-- components/productItem/productItem.wxml -->
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+<wxs src="../../common/numConverter.wxs" module="NC" />
+<view class="{{newclassType == 0 ? 'product_item' : 'product_item new_product_item'}}" bindtap='tapItem' wx:if="{{show_illegal_video?true:(item.type !== 2)}}">
+  <view class="imgWrapper">
+    <image class="cover" src="{{item.cover_img}}"></image>
+    <image class="icon" wx:if="{{item.type == 1?false:true}}" src="{{item.type == 2?'https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/video.png':'https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/audio.png'}}"></image>
+  </view>
+  <view class="content">
+    <view class="contentItem title">{{item.product_name}}</view>
+    <view class="contentItem sub_title">{{item.product_short_desc}}</view>
+    <view class="contentItem detail" wx:if="{{item.is_try_view == -1}}">
+      <view wx:if="{{isShowTag && item.package_id != 0}}" class="detailItem tag_border">
+        <text class="tag_text">{{item.package_type}}</text>
+      </view>
+      <view wx:else class="detailItem tag_border">
+        <text class="tag_text"></text>
+      </view>
+      <view class="detailItem state" style="text-align:{{item.is_buy!=0 && !item.is_buy ? 'right':'left'}}">{{item.read_count}}人阅读</view>
+      <view class="detailItem" wx:if="{{item.is_buy == 0}}">
+        <!-- {{item.price}}-{{item.is_buy}}-{{isAndroid}} -->
+        <view wx:if="{{item.price != 0 && item.is_buy == 0 && isAndroid}}" class='detail-price-content'>  
+          
+          <text class='detail-price-float' >{{NC.getFloat(item.price)}}</text>  
+          <text class='detail-price-int' >￥{{NC.getInt(item.price)}}</text>
+          <text class='detail-original-price' wx:if="{{item.price < item.original_price}}">￥{{NC.fixed2(item.original_price)}}</text>
+        </view>
+        <view wx:elif="{{item.price == 0 && item.is_buy == 0}}" class='detailItem detail-price-free'>免费</view>
+        <view wx:else class='detailItem detail-price-free'></view>
+      </view>
+      <view class="detailItem oreadyOrder" wx:if="{{item.is_buy == 1}}">
+        已订阅
+      </view>
+      <!-- <text class="state" style='margin-left:10rpx'>{{DTC.datetime_to_date_minute(item.update_time)}}</text> -->
+      <!-- <view class="detailItem"> -->
+        <!-- <view wx:if="{{item.price != 0 && item.is_buy == 0 && isAndroid}}" class='detailItem detail-price-content'>
+          <text class='detail-price-int'>￥{{NC.getInt(item.price)}}</text>
+          <text class='detail-price-float'>{{NC.getFloat(item.price)}}</text>
+          <text class='detail-original-price' wx:if="{{item.price < item.original_price}}">
+            ￥{{NC.fixed2(item.original_price)}}
+          </text>
+        </view>
+        <view wx:elif="{{item.price == 0 && item.is_buy == 0}}" class='detailItem detail-price-free'>免费</view>
+        <view wx:elif="{{item.is_buy == 1}}" class='detailItem detail-price-hasbuy'>已订阅</view> -->
+
+        <!-- <view wx:else class='detailItem detail-price-hasbuy' style="color:#8c9095">未订阅</view> -->
+      <!-- </view> -->
+    </view>
+    <view class="detail" wx:if="{{item.is_try_view == 1}}">
+      <view class="tag_border_green">
+        <text class="tag_text_green">试看</text>
+      </view>
+      <text class="state">{{item.package_name}}</text>
+    </view>
+  </view>
+</view>

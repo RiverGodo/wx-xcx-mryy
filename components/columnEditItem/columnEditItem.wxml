@@ -1,0 +1,13 @@
+<!--components/channelItem/channelItem.wxml-->
+<view class="column-edit-item-wrap">
+  <view class="column-item" bindtap="tapColumn" bindtouchmove="ColumnItemTouchMove" bindtouchstart="ColumnItemTouchStart" bindtouchend='ColumnItemTouchEnd' style="transform: translateX({{moveOffset}}px)">
+    <image class="icon" src="{{item.icon_url}}" class="icon"></image>
+    <view class="content">
+      <view class="title">{{item.name}}</view>
+      <view class="info">已更新{{item.product_count}}期</view>
+    </view>
+  </view>
+  <view catchtap="handleDelItem" data-pid="{{item.package_id}}" class="wrongItemDelBtn" style="right: {{delMoveOffset}}px">
+    取消订阅
+  </view>
+</view>

@@ -1,0 +1,32 @@
+.wrong_detail_wrap {
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/** header **/
+.exam_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30rpx;
+  height: 90rpx;
+  border-bottom: 1px solid #ebebeb;
+  border-top: 1px solid #ebebeb;
+  box-sizing: border-box;
+}
+
+.exam_header_text {
+  font-size: 32rpx;
+  color: #8c9095;
+  letter-spacing: 0;
+  font-weight: lighter;
+}
+
+.current_question_num {
+  font-size: 60rpx;
+  color: #f5a623;
+  letter-spacing: 0;
+  font-weight: lighter;
+}

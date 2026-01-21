@@ -1,0 +1,62 @@
+<!--pages/newindex/newindex.wxml-->
+<view class="page-home-wrap">
+  <view class="page-home-top"> 
+    <view class="page-home-top-block">
+    <swiper bindchange="swiperChange" previous-margin="{{swiperpre}}"  next-margin="{{swipernex}}">
+      <swiper-item>
+          <view bindtap="jumpStudy" class="block-left blocks">
+              <text class="title">高考阅读能力</text>
+              <view class="block-left-cycle">
+                <view class="center">
+                  <text class="red">{{topdatas.read_score}}</text>
+                  <text>TL</text>
+                </view>
+              </view>
+          </view>
+      </swiper-item>
+      <swiper-item>
+        <view class="block-right blocks" bindtap="jumpMemorizewordsLittleProgram">
+          <text class="title">高考单词能力</text>
+          <view class="blocks-center">
+            <view class="block-right-end">
+              
+              <view class="center">
+                <text class="number">{{topdatas.level}}</text>
+                <text class="title-end">级</text>
+              </view>
+              <text class="title-top">词汇等级</text>
+            </view>
+            <view class="block-right-end">
+              
+              <view class="center">
+                <text class="number">{{topdatas.vocabulary}}</text>
+                <text class="title-end">个</text>
+              </view>
+              <text class="title-top">预估词汇量</text>
+            </view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+    </view>
+    <view bindtap="jumpStudy" wx:if="{{topdatas.show_read_assess_btn}}" class="page-home-end-block">
+        <image src="https://everyday-en.oss-cn-beijing.aliyuncs.com/wxa/images/newindex.png"></image>
+    </view>
+  </view>
+
+  <view class="column">
+    <view class="column-header">
+      <text>精选推荐</text>
+    </view>
+    <product-items class="index_produ" wx:key="product_id" wx:for="{{columns}}" wx:for-index="idx" wx:for-item="column" item="{{column}}" isShowTag="{{true}}" canClick="{{true}}" is-android="{{is_android}}"/>
+  </view>
+
+   <view class="column">
+    <view class="column-header">
+      <text>训练营</text>
+    </view>
+    <column-item  wx:key="package_id" wx:for="{{products}}" is-android="{{is_android}}" wx:for-index="idx" wx:for-item="product" item="{{product}}" />
+  </view>
+
+  
+</view>

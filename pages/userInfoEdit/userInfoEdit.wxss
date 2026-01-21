@@ -1,0 +1,66 @@
+.page-userinfo-wrap {
+  background-color: #f6f6f8;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/** cell **/
+.cell {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: #fff;
+  padding-top: 28rpx;
+  padding-bottom: 28rpx;
+  padding-left: 30rpx;
+  border-top: 1px solid #EEEEEE;
+  border-bottom: 1px solid #EEEEEE;
+  margin-top: -1px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.cell-label {
+  opacity: 0.8;
+  font-size: 32rpx;
+  color: #000;
+  letter-spacing: 0;
+}
+
+.cell-arrow {
+  width: 32rpx;
+  height: 30rpx;
+  position: absolute;
+  right: 30rpx;
+}
+
+.cell-avator {
+  height: 140rpx;
+  position: relative;
+}
+
+.avator {
+  position: absolute;
+  right: 80rpx;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 10rpx;
+  vertical-align: bottom;
+  border: 1px solid #b2b2b2;
+}
+
+.cell-value {
+  position: absolute;
+  right: 80rpx;
+  font-size: 32rpx;
+  color: #8c9095;
+  letter-spacing: 0;
+}
+
+.cell:active {
+  background: #d9d9d9;
+}
+
+
+
+

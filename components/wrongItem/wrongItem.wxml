@@ -1,0 +1,21 @@
+<!--components/wrongItem/wrongItem.wxml-->
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+
+<view class="wrongItem-wrap">
+  <view class="wrongItem-container" bindtouchmove="ColumnItemTouchMove" bindtouchstart="ColumnItemTouchStart" bindtouchend='ColumnItemTouchEnd' style="transform: translateX({{moveOffset}}px)" bindtap="handleWrongTap">
+    <view class="wrongItem-date">
+      <view class="tag_border" wx:if="{{item.category_name}}">
+        <text class="tag_border_text">{{item.category_name}}</text>
+      </view>
+      <view wx:if="{{!item.category_name}}"></view>
+      <view style='display:flex;flex-direction: row;'>
+        <text class='wrongItem_text' style='margin-right:20rpx' wx:if="{{item.group_type == 2}}">共错{{item.count}}题</text>
+        <text class='wrongItem_text'>{{DTC.datetime_to_date_minute(item.create_time)}}</text>
+      </view>
+    </view>
+    <rich-text class="{{item.group_type == 2?'wrongItem-article ql-editor':'wrongItem-title ql-editor'}}" rich-text nodes="{{item.question_content}}"></rich-text>
+  </view>
+  <view catchtap="handleDelItem" class="wrongItemDelBtn" style="right: {{delMoveOffset}}px">
+    删除
+  </view>
+</view>

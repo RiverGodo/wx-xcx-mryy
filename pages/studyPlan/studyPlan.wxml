@@ -1,0 +1,19 @@
+
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+<view class="no_study" wx:if="{{scheme_list.length==0}}">
+	<image class="no_study_img" src="https://sfile.tl100.com/yytfk/wxa/images/study/no_study.png" />
+	<view class="no_study_title">
+		当前暂无历史记录 </view>
+</view>
+<view class="study_plan" wx:else>
+	<view wx:for="{{scheme_list}}" wx:for-item="item" wx:for-index="index" class="block" data-id="{{item.id}}" data-index="{{index}}" data-scheme="{{item.scheme_id}}" bindtap="getStudy">
+		<view class="top_title" >
+		第{{index+1}}阶段学习方案
+		</view>
+		<view class="bottom_title">
+			<text class="left">{{DTC.datetimetodate(item.create_time)}}</text>
+			<text class="right">图书指数 {{item.avg_difficulty}}TL</text>
+		</view>
+	</view>
+</view>
+

@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "analysis-single-selection": "../../components/analysisSingleSelection/analysisSingleSelection",
+    "analysis-multiple-selection": "../../components/analysisMultipleSelection/analysisMultipleSelection",
+    "analysis-filling-blank": "../../components/analysisFillingBlank/analysisFillingBlank"
+  }
+}

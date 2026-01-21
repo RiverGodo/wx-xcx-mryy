@@ -1,0 +1,3 @@
+<!--pages/myValueadded/myValueadded.wxml-->
+<my-valueadded-item wx:key="valueAddedBook_id" wx:for-index="idx" wx:for-item="valueAddedBook" wx:for="{{myValueAddedBookList}}" item="{{valueAddedBook}}" />
+<text class="tip" wx:if="{{myValueAddedBookList.length==0}}">暂无相关内容</text>

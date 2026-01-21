@@ -1,0 +1,44 @@
+.page-bindphone-wrap{
+}
+
+.input-form {
+  width: 90%;
+  margin: 80rpx auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  border-bottom: 1px solid #d9d9d9;
+  padding-bottom: 20rpx;
+}
+
+.label {
+  font-size: 32rpx;
+  color: #030303;
+  letter-spacing: 0;
+  margin-right: 20rpx;
+}
+
+.input {
+  flex: 1;
+  margin-left: 20rpx;
+  font-size: 32rpx;
+  color: #030303;
+  letter-spacing: 0;
+}
+
+.btn {
+  width: 90%;
+  margin: 100rpx auto;
+  height: 80rpx;
+  font-size: 30rpx;
+  color: #fff;
+  letter-spacing: 1.8rpx;
+  background: #f5a623;
+  border-radius: 4rpx;
+}
+
+.small{
+  width: 250rpx;
+  margin: 0;
+}

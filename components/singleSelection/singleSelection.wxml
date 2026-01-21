@@ -1,0 +1,15 @@
+<!--components/singleSelection/singleSelection.wxml-->
+<view>
+  <view class="problem">
+    <rich-text class="ql-editor" nodes="{{newTitle}}"></rich-text>
+  </view>
+
+  <view class="option_container">
+    <view catchtap="handleSelect" data-option="{{option}}" wx:for="{{options}}" wx:key="idx" wx:for-index="idx" wx:for-item="option" class="option">
+      <view class="{{option.isSelected ? 'option_selected' : 'option_unselected'}}">{{option.index}}</view>
+      <view wx:if="{{!option.isImg}}" class="option_content">{{option.option}}</view>
+      <image wx:if="{{option.isImg}}" class="option_img" src='{{option.src}}'></image>
+    </view>
+     <view style="height:120rpx"></view>
+  </view>
+</view>

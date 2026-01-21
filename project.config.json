@@ -1,0 +1,205 @@
+{
+  "description": "项目配置文件。",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "enhance": false,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "compileType": "miniprogram",
+  "libVersion": "2.9.5",
+  "appid": "wx74cebc4f1ec7824a",
+  "projectname": "xgkj-tl-wx-xcx-mryy",
+  "simulatorType": "wechat",
+  "simulatorPluginLibVersion": {},
+  "condition": {
+    "search": {
+      "current": -1,
+      "list": []
+    },
+    "conversation": {
+      "current": -1,
+      "list": []
+    },
+    "plugin": {
+      "current": -1,
+      "list": []
+    },
+    "game": {
+      "current": -1,
+      "list": []
+    },
+    "gamePlugin": {
+      "current": -1,
+      "list": []
+    },
+    "miniprogram": {
+      "current": -1,
+      "list": [
+        {
+          "id": 0,
+          "name": "pages/readingComprehensionReport/readingComprehensionReport",
+          "pathName": "pages/readingComprehensionReport/readingComprehensionReport",
+          "query": "page_type=2&type=1&evaluation_user_id=814&scheme_id=1",
+          "scene": null
+        },
+        {
+          "id": 1,
+          "name": "pages/product/product",
+          "pathName": "pages/product/product",
+          "query": "product_id=377&package_id=0",
+          "scene": null
+        },
+        {
+          "id": -1,
+          "name": "视频产品页",
+          "pathName": "pages/product/product",
+          "query": "package_id=0&product_id=64"
+        },
+        {
+          "id": -1,
+          "name": "图文产品页",
+          "pathName": "pages/product/product",
+          "query": "package_id=0&product_id=61"
+        },
+        {
+          "id": 4,
+          "name": "评论页",
+          "pathName": "pages/comment/comment",
+          "query": "name=英语听力练习&product_id=61"
+        },
+        {
+          "id": 5,
+          "name": "用户信息页",
+          "pathName": "pages/userInfoEdit/userInfoEdit",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "编辑昵称",
+          "pathName": "pages/editNickName/editNickName",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "修改手机",
+          "pathName": "pages/bindPhone/bindPhone",
+          "query": ""
+        },
+        {
+          "id": 8,
+          "name": "选择地区",
+          "pathName": "pages/selectCity/selectCity",
+          "query": ""
+        },
+        {
+          "id": 9,
+          "name": "生词本",
+          "pathName": "pages/newWordBook/newWordBook",
+          "query": ""
+        },
+        {
+          "id": 10,
+          "name": "练习专项",
+          "pathName": "pages/exam/exam",
+          "query": "exercise_id=6&package_id=20&product_id=64"
+        },
+        {
+          "id": 11,
+          "name": "练习套题",
+          "pathName": "pages/exam/exam",
+          "query": "exercise_id=10&package_id=0&product_id=0"
+        },
+        {
+          "id": 12,
+          "name": "练习结果",
+          "pathName": "pages/examResult/examResult",
+          "query": "log_id=319"
+        },
+        {
+          "id": -1,
+          "name": "学习记录",
+          "pathName": "pages/studyRecord/studyRecord",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "错题本",
+          "pathName": "pages/wrongQuestionBook/wrongQuestionBook",
+          "query": ""
+        },
+        {
+          "id": 15,
+          "name": "整卷解析",
+          "pathName": "pages/examAnalysis/examAnalysis",
+          "query": "log_id=323"
+        },
+        {
+          "id": -1,
+          "name": "错题详情",
+          "pathName": "pages/wrongDetail/wrongDetail",
+          "query": "question_id=199"
+        },
+        {
+          "id": -1,
+          "name": "兑换",
+          "pathName": "pages/exchange/exchange",
+          "query": ""
+        },
+        {
+          "id": 18,
+          "name": "公众号组件",
+          "pathName": "pages/index/index",
+          "query": "",
+          "scene": 1011
+        },
+        {
+          "id": -1,
+          "name": "pages/productHome/productHome",
+          "pathName": "pages/productHome/productHome",
+          "query": "",
+          "scene": null
+        },
+        {
+          "id": -1,
+          "name": "兑换课程页",
+          "pathName": "pages/exchange/exchange",
+          "query": "",
+          "scene": null
+        },
+        {
+          "id": 21,
+          "name": "报告",
+          "pathName": "pages/presentation/presentation",
+          "query": "exercise_id=1522",
+          "scene": null
+        }
+      ]
+    }
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "editorSetting": {}
+}

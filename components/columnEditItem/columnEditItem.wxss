@@ -1,0 +1,68 @@
+.column-edit-item-wrap{
+  position: relative;
+  overflow: hidden;
+}
+
+.column-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 120rpx;
+  padding: 20rpx 0rpx;
+  border-bottom: 1px solid #F5F5F5;
+  margin-left: 30rpx;
+  margin-right: 0rpx;
+  box-sizing: border-box;
+}
+
+.column-item:active {
+  opacity: 0.5;
+}
+
+.icon{
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.content{
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.info {
+  margin-top: 12rpx;
+  font-size: 20rpx;
+  color: #8c9095;
+  letter-spacing: 0;
+}
+
+.title {
+  display: -webkit-box;
+  word-break: break-all;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  opacity: 0.8;
+  font-size: 28rpx;
+  color: #030303;
+  letter-spacing: 0;
+}
+
+.wrongItemDelBtn {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:  #F44336;
+  width: 200rpx;
+  height: 100%;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  color: #fff;
+  font-size: 28rpx;
+}
